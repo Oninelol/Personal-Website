@@ -1,0 +1,92 @@
+# Putting this on the internet
+
+No coding, no terminal, no git. Pick one route.
+
+---
+
+## Route A — Netlify Drop (easiest; ~3 minutes)
+
+You drag the folder onto a web page and it's live.
+
+1. Open **https://app.netlify.com/drop** in your browser.
+2. Open Finder and find the folder **`personal_website`** (it's in your home
+   folder, `/Users/alexzhong/personal_website`).
+3. Drag the **whole folder** onto the dashed drop zone on that page.
+   Drag the folder itself — not the files inside it, and not a zip. Every page
+   has to go up together, or the links will lead nowhere.
+4. Wait about 20 seconds. Netlify gives you a live URL like
+   `https://thundering-marzipan-8a2f1c.netlify.app`. **That page is already
+   public — anyone with the link can open it.**
+5. Click **"Claim this site"** and make a free account (email or GitHub login).
+   Do this within 24 hours or the site expires.
+
+### Giving it a nicer address
+
+Free subdomain — in Netlify: **Site configuration → Change site name**, and type
+something like `alexzhong`. You get `alexzhong.netlify.app`.
+
+Your own domain (e.g. `alexzhong.com`) — costs roughly $10–15/year:
+
+1. Buy the domain at **Namecheap**, **Cloudflare Registrar**, or **Porkbun**.
+2. In Netlify: **Domain management → Add a domain** → type the domain you bought.
+3. Netlify shows you two or four **nameserver** addresses. Copy them.
+4. At the registrar where you bought the domain, find **Nameservers** / **DNS**
+   and replace what's there with Netlify's.
+5. Wait. Usually 15 minutes, occasionally a full day. HTTPS turns itself on.
+
+### Updating the site later
+
+Edit the files on your Mac. Then in Netlify: **Deploys → Drag and drop your site
+folder here**, and drag the folder in again. The new version replaces the old.
+
+---
+
+## Route B — GitHub Pages (free forever, keeps a history of every change)
+
+Slightly more setup, but nothing expires and you get version history.
+
+1. Make a free account at **https://github.com**.
+2. Download **GitHub Desktop** from https://desktop.github.com — this is what
+   saves you from the command line.
+3. In GitHub Desktop: **File → New Repository**.
+   - Name: `alexzhong.github.io` — use **your own** GitHub username, exactly,
+     then `.github.io`. The name is what makes this work.
+   - Local path: pick where it goes; it creates a new folder.
+   - Click **Create Repository**.
+4. In Finder, copy every `.html` file, the `css` folder, the `js` folder
+   and the `assets` folder into that new repository folder.
+5. Back in GitHub Desktop you'll see the files listed. Type anything in the
+   **Summary** box, click **Commit to main**, then **Publish repository**.
+   Untick **Keep this code private**.
+6. On github.com, open the repository → **Settings → Pages**. Under *Source*
+   choose **Deploy from a branch**, branch **main**, folder **/ (root)**, Save.
+7. Wait 1–2 minutes, then visit **`https://yourusername.github.io`**.
+
+To update: change files in that folder, then in GitHub Desktop write a summary,
+**Commit to main**, **Push origin**. Live in about a minute.
+
+---
+
+## Which to pick
+
+- **Just want it live today** → Netlify Drop.
+- **Want it permanent and free, and don't mind 15 minutes of setup** → GitHub Pages.
+
+Both give you free HTTPS. Both are genuinely free at this size.
+
+---
+
+## Before you publish — a short checklist
+
+- [ ] Replaced every "Project Name", "University Name" and placeholder paragraph
+- [ ] Degree line on the home page says your real degree and dates
+- [ ] `you@example.com` changed to your real address
+- [ ] Each project page filled in, or its row removed from `projects.html`
+- [ ] `cv.html` filled in — it's the version people read
+- [ ] `assets/resume.pdf` added, or the PDF link removed from the Résumé row and the CV page
+- [ ] `assets/portrait.jpg` added, or the avatar circle removed
+- [ ] `<title>` and the `og:` description say something true
+- [ ] Clicked every nav link and every project row on the live site
+- [ ] Opened it on your phone
+- [ ] Decided whether your email should be public at all — it will be scraped.
+      Swapping that row for a LinkedIn link is the usual alternative.

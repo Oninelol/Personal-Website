@@ -1,0 +1,551 @@
+/* ==========================================================================
+   Alex Zhong — personal site
+   Dark only. Blue-black paper lit by a cool white glow falling into blue.
+
+   The two accents still have jobs, so the page reads as a system:
+     clay — the left-hand label column, section rules, list markers, the sprig
+     blue — links, hover, focus. Anything you can act on.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  --paper:      #FBFBFC;   /* cool white */
+  --paper-deep: #F1F2F5;   /* footer */
+  --ink:        #16181C;
+  --ink-60:     #16181Cad;
+  --ink-40:     #16181C66;
+  --ink-12:     #16181C1f;
+
+  --accent:     #2F5EA3;   /* blue — interactive */
+  --accent-soft:#2F5EA30f;
+  --clay:       #8B4A24;   /* terracotta; dark enough to sit on a fold */
+  --clay-soft:  #9A573014;
+  --clay-rule:  #9A573040;
+
+  --display: "Fraunces", Georgia, serif;
+  --sans:    "Alegreya Sans", Optima, "Avenir Next", sans-serif;
+  --mono:    "Courier Prime", "Courier New", monospace;
+
+  --wrap:   64rem;
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+  --stack:  clamp(3.25rem, 8vh, 5.5rem);
+
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --paper:      #0A0C12;   /* black, with a whisper of blue */
+  --paper-deep: #06080C;
+  --ink:        #E8EDF4;
+  --ink-60:     #E8EDF4b8;
+  --ink-40:     #E8EDF470;
+  --ink-12:     #E8EDF422;
+
+  --accent:     #85B6EC;
+  --accent-soft:#85B6EC14;
+  --clay:       #E0996E;
+  --clay-soft:  #E0996E16;
+  --clay-rule:  #E0996E47;
+
+  /* the night sky: black to white overhead, with one quiet blue shade */
+  --glow-white: rgba(206, 228, 255, .20);
+  --glow-pale:  rgba(214, 226, 240, .055);
+  --glow-blue:  rgba( 86, 126, 186, .085);
+
+  /* Starfield. Two tiles of different sizes, so their repeats fall out of step
+     and the pattern never resolves into an obvious grid. */
+  --stars-near: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1300' height='1000' viewBox='0 0 1300 1000'%3E%3Cg fill='%23D6E4FA'%3E%3Ccircle cx='712.0' cy='347.7' r='1.59' opacity='0.52'/%3E%3Ccircle cx='663.3' cy='345.7' r='1.29' opacity='0.79'/%3E%3Ccircle cx='139.6' cy='445.4' r='1.16' opacity='0.54'/%3E%3Ccircle cx='1292.4' cy='331.3' r='1.43' opacity='0.57'/%3E%3Ccircle cx='946.8' cy='447.8' r='1.12' opacity='0.57'/%3E%3Ccircle cx='531.6' cy='789.2' r='1.39' opacity='0.48'/%3E%3Ccircle cx='873.9' cy='300.8' r='1.36' opacity='0.49'/%3E%3Ccircle cx='535.1' cy='782.7' r='1.36' opacity='0.7'/%3E%3Ccircle cx='980.7' cy='586.0' r='1.45' opacity='0.56'/%3E%3Ccircle cx='801.9' cy='773.9' r='1.07' opacity='0.78'/%3E%3Ccircle cx='479.0' cy='143.4' r='1.11' opacity='0.54'/%3E%3Ccircle cx='95.2' cy='399.1' r='1.29' opacity='0.66'/%3E%3Ccircle cx='607.0' cy='930.1' r='1.46' opacity='0.53'/%3E%3Ccircle cx='1132.9' cy='696.7' r='1.68' opacity='0.69'/%3E%3Ccircle cx='1249.7' cy='208.8' r='1.19' opacity='0.79'/%3E%3Ccircle cx='34.2' cy='918.7' r='1.64' opacity='0.45'/%3E%3Ccircle cx='200.2' cy='911.0' r='1.67' opacity='0.75'/%3E%3Ccircle cx='939.2' cy='756.7' r='1.22' opacity='0.4'/%3E%3Ccircle cx='814.7' cy='877.6' r='1.66' opacity='0.61'/%3E%3Ccircle cx='16.8' cy='178.3' r='1.31' opacity='0.49'/%3E%3Ccircle cx='41.7' cy='196.4' r='1.35' opacity='0.45'/%3E%3Ccircle cx='151.2' cy='169.5' r='1.02' opacity='0.71'/%3E%3Ccircle cx='1120.9' cy='205.3' r='1.44' opacity='0.75'/%3E%3Ccircle cx='319.8' cy='335.4' r='1.62' opacity='0.7'/%3E%3Ccircle cx='806.1' cy='790.4' r='1.4' opacity='0.53'/%3E%3Ccircle cx='888.6' cy='780.5' r='1.04' opacity='0.53'/%3E%3Ccircle cx='385.1' cy='881.8' r='1.2' opacity='0.67'/%3E%3Ccircle cx='566.1' cy='379.8' r='1.35' opacity='0.76'/%3E%3Ccircle cx='853.7' cy='390.7' r='1.11' opacity='0.54'/%3E%3Ccircle cx='612.5' cy='644.3' r='1.7' opacity='0.53'/%3E%3Ccircle cx='1216.8' cy='905.8' r='1.31' opacity='0.49'/%3E%3Ccircle cx='307.5' cy='916.2' r='1.12' opacity='0.66'/%3E%3Ccircle cx='846.3' cy='171.2' r='1.02' opacity='0.66'/%3E%3Ccircle cx='74.2' cy='548.2' r='1.68' opacity='0.59'/%3E%3C/g%3E%3C/svg%3E");
+  --stars-far:  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='700' viewBox='0 0 900 700'%3E%3Cg fill='%23D6E4FA'%3E%3Ccircle cx='407.7' cy='391.1' r='0.96' opacity='0.33'/%3E%3Ccircle cx='457.0' cy='410.1' r='0.55' opacity='0.34'/%3E%3Ccircle cx='565.3' cy='551.6' r='0.5' opacity='0.27'/%3E%3Ccircle cx='86.5' cy='563.0' r='0.83' opacity='0.18'/%3E%3Ccircle cx='878.2' cy='669.8' r='0.81' opacity='0.38'/%3E%3Ccircle cx='145.9' cy='16.3' r='0.74' opacity='0.18'/%3E%3Ccircle cx='174.9' cy='172.5' r='0.47' opacity='0.33'/%3E%3Ccircle cx='397.2' cy='585.6' r='0.74' opacity='0.39'/%3E%3Ccircle cx='449.8' cy='461.8' r='0.7' opacity='0.26'/%3E%3Ccircle cx='891.9' cy='691.0' r='0.91' opacity='0.41'/%3E%3Ccircle cx='286.0' cy='164.0' r='0.61' opacity='0.19'/%3E%3Ccircle cx='686.5' cy='281.5' r='0.92' opacity='0.3'/%3E%3Ccircle cx='856.7' cy='588.9' r='0.45' opacity='0.24'/%3E%3Ccircle cx='814.3' cy='329.4' r='0.99' opacity='0.3'/%3E%3Ccircle cx='70.9' cy='439.1' r='0.88' opacity='0.26'/%3E%3Ccircle cx='83.4' cy='234.8' r='0.98' opacity='0.43'/%3E%3Ccircle cx='110.8' cy='175.5' r='0.51' opacity='0.18'/%3E%3Ccircle cx='713.8' cy='128.2' r='0.76' opacity='0.32'/%3E%3Ccircle cx='175.3' cy='509.5' r='0.52' opacity='0.39'/%3E%3Ccircle cx='109.5' cy='295.5' r='0.57' opacity='0.26'/%3E%3Ccircle cx='868.2' cy='558.7' r='0.62' opacity='0.48'/%3E%3Ccircle cx='193.1' cy='277.3' r='0.92' opacity='0.39'/%3E%3Ccircle cx='95.1' cy='686.6' r='0.57' opacity='0.25'/%3E%3Ccircle cx='692.1' cy='232.3' r='0.61' opacity='0.19'/%3E%3Ccircle cx='86.0' cy='406.9' r='0.58' opacity='0.38'/%3E%3Ccircle cx='336.1' cy='317.8' r='0.98' opacity='0.33'/%3E%3Ccircle cx='516.2' cy='602.2' r='0.55' opacity='0.22'/%3E%3Ccircle cx='812.7' cy='568.6' r='0.59' opacity='0.23'/%3E%3Ccircle cx='662.6' cy='653.0' r='0.56' opacity='0.5'/%3E%3Ccircle cx='789.4' cy='421.2' r='0.68' opacity='0.2'/%3E%3Ccircle cx='40.4' cy='668.3' r='0.58' opacity='0.41'/%3E%3Ccircle cx='234.2' cy='572.7' r='0.78' opacity='0.27'/%3E%3Ccircle cx='161.8' cy='501.6' r='0.49' opacity='0.24'/%3E%3Ccircle cx='502.7' cy='592.5' r='0.79' opacity='0.26'/%3E%3Ccircle cx='820.6' cy='146.3' r='0.46' opacity='0.26'/%3E%3Ccircle cx='401.8' cy='47.6' r='0.55' opacity='0.29'/%3E%3Ccircle cx='514.1' cy='96.5' r='0.65' opacity='0.48'/%3E%3Ccircle cx='876.7' cy='458.0' r='0.83' opacity='0.37'/%3E%3Ccircle cx='130.6' cy='30.1' r='0.46' opacity='0.49'/%3E%3Ccircle cx='628.5' cy='668.4' r='0.46' opacity='0.39'/%3E%3Ccircle cx='434.2' cy='508.6' r='0.63' opacity='0.52'/%3E%3Ccircle cx='72.8' cy='381.7' r='0.86' opacity='0.48'/%3E%3Ccircle cx='660.5' cy='490.1' r='0.89' opacity='0.49'/%3E%3Ccircle cx='318.4' cy='477.4' r='0.95' opacity='0.47'/%3E%3Ccircle cx='376.4' cy='549.9' r='0.92' opacity='0.37'/%3E%3Ccircle cx='561.0' cy='269.0' r='0.77' opacity='0.38'/%3E%3Ccircle cx='77.2' cy='445.9' r='1.0' opacity='0.48'/%3E%3Ccircle cx='652.6' cy='273.2' r='0.85' opacity='0.37'/%3E%3Ccircle cx='397.2' cy='582.8' r='0.5' opacity='0.43'/%3E%3Ccircle cx='32.5' cy='419.7' r='0.71' opacity='0.24'/%3E%3Ccircle cx='626.1' cy='348.1' r='0.79' opacity='0.49'/%3E%3Ccircle cx='233.2' cy='13.8' r='0.62' opacity='0.4'/%3E%3Ccircle cx='185.9' cy='122.7' r='0.95' opacity='0.4'/%3E%3Ccircle cx='398.4' cy='619.5' r='0.63' opacity='0.4'/%3E%3Ccircle cx='182.3' cy='302.5' r='0.89' opacity='0.49'/%3E%3Ccircle cx='787.7' cy='270.5' r='0.77' opacity='0.27'/%3E%3Ccircle cx='126.9' cy='347.6' r='0.91' opacity='0.47'/%3E%3Ccircle cx='637.6' cy='659.6' r='0.6' opacity='0.22'/%3E%3Ccircle cx='406.2' cy='195.3' r='0.57' opacity='0.31'/%3E%3Ccircle cx='561.7' cy='345.8' r='0.62' opacity='0.46'/%3E%3Ccircle cx='878.0' cy='317.3' r='0.49' opacity='0.17'/%3E%3Ccircle cx='781.1' cy='34.5' r='0.84' opacity='0.37'/%3E%3Ccircle cx='280.4' cy='550.6' r='0.46' opacity='0.21'/%3E%3Ccircle cx='409.9' cy='23.0' r='0.91' opacity='0.25'/%3E%3Ccircle cx='131.1' cy='38.3' r='0.8' opacity='0.32'/%3E%3Ccircle cx='565.4' cy='456.7' r='0.89' opacity='0.51'/%3E%3Ccircle cx='613.8' cy='143.1' r='0.71' opacity='0.22'/%3E%3Ccircle cx='15.6' cy='330.9' r='0.84' opacity='0.22'/%3E%3Ccircle cx='247.9' cy='243.9' r='0.83' opacity='0.35'/%3E%3Ccircle cx='551.6' cy='526.3' r='0.67' opacity='0.45'/%3E%3Ccircle cx='810.7' cy='66.0' r='0.96' opacity='0.42'/%3E%3Ccircle cx='121.4' cy='318.0' r='0.79' opacity='0.49'/%3E%3Ccircle cx='340.6' cy='397.3' r='0.93' opacity='0.45'/%3E%3Ccircle cx='844.5' cy='325.0' r='0.81' opacity='0.23'/%3E%3Ccircle cx='647.1' cy='569.0' r='0.8' opacity='0.42'/%3E%3Ccircle cx='195.4' cy='625.2' r='0.99' opacity='0.51'/%3E%3Ccircle cx='482.8' cy='550.1' r='0.63' opacity='0.49'/%3E%3Ccircle cx='765.9' cy='245.8' r='0.5' opacity='0.32'/%3E%3Ccircle cx='494.7' cy='534.5' r='0.72' opacity='0.17'/%3E%3Ccircle cx='724.5' cy='50.1' r='0.89' opacity='0.22'/%3E%3Ccircle cx='303.5' cy='548.1' r='0.53' opacity='0.21'/%3E%3Ccircle cx='464.7' cy='503.8' r='0.91' opacity='0.41'/%3E%3Ccircle cx='845.8' cy='344.9' r='0.97' opacity='0.19'/%3E%3Ccircle cx='202.6' cy='368.3' r='0.61' opacity='0.42'/%3E%3Ccircle cx='573.3' cy='365.7' r='0.91' opacity='0.36'/%3E%3Ccircle cx='282.8' cy='268.3' r='0.91' opacity='0.48'/%3E%3Ccircle cx='190.9' cy='591.3' r='0.98' opacity='0.35'/%3E%3Ccircle cx='514.8' cy='144.3' r='0.74' opacity='0.34'/%3E%3Ccircle cx='543.4' cy='25.1' r='0.98' opacity='0.35'/%3E%3Ccircle cx='361.7' cy='557.1' r='0.76' opacity='0.34'/%3E%3Ccircle cx='619.6' cy='51.3' r='0.75' opacity='0.31'/%3E%3Ccircle cx='855.7' cy='641.3' r='0.6' opacity='0.33'/%3E%3Ccircle cx='118.7' cy='304.4' r='0.9' opacity='0.48'/%3E%3Ccircle cx='429.2' cy='224.2' r='0.56' opacity='0.38'/%3E%3Ccircle cx='827.6' cy='95.1' r='0.88' opacity='0.17'/%3E%3Ccircle cx='178.4' cy='162.4' r='0.83' opacity='0.28'/%3E%3Ccircle cx='321.5' cy='432.4' r='0.51' opacity='0.42'/%3E%3Ccircle cx='115.0' cy='357.2' r='0.59' opacity='0.23'/%3E%3Ccircle cx='477.0' cy='306.5' r='0.66' opacity='0.31'/%3E%3Ccircle cx='476.1' cy='115.9' r='0.56' opacity='0.39'/%3E%3Ccircle cx='573.0' cy='370.4' r='0.92' opacity='0.38'/%3E%3Ccircle cx='766.8' cy='166.1' r='0.86' opacity='0.45'/%3E%3Ccircle cx='807.6' cy='223.3' r='0.62' opacity='0.49'/%3E%3Ccircle cx='199.7' cy='692.9' r='0.94' opacity='0.21'/%3E%3Ccircle cx='218.5' cy='505.9' r='0.59' opacity='0.19'/%3E%3Ccircle cx='745.0' cy='296.1' r='0.88' opacity='0.21'/%3E%3Ccircle cx='363.7' cy='477.4' r='0.46' opacity='0.23'/%3E%3Ccircle cx='612.0' cy='633.0' r='0.98' opacity='0.2'/%3E%3Ccircle cx='455.0' cy='527.6' r='0.73' opacity='0.41'/%3E%3Ccircle cx='173.8' cy='54.5' r='0.51' opacity='0.17'/%3E%3Ccircle cx='495.9' cy='360.2' r='0.76' opacity='0.21'/%3E%3Ccircle cx='169.9' cy='146.3' r='0.91' opacity='0.52'/%3E%3Ccircle cx='829.1' cy='71.5' r='0.48' opacity='0.5'/%3E%3Ccircle cx='416.3' cy='532.1' r='0.63' opacity='0.33'/%3E%3Ccircle cx='463.6' cy='301.9' r='0.78' opacity='0.16'/%3E%3Ccircle cx='628.5' cy='586.9' r='0.55' opacity='0.32'/%3E%3Ccircle cx='662.5' cy='284.8' r='0.56' opacity='0.22'/%3E%3Ccircle cx='461.2' cy='16.6' r='0.94' opacity='0.45'/%3E%3Ccircle cx='631.7' cy='598.2' r='0.8' opacity='0.31'/%3E%3Ccircle cx='538.4' cy='353.0' r='0.99' opacity='0.45'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ── Reset ───────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+html { background: var(--paper); }
+
+/* The backdrop lives on a fixed layer rather than on `background-attachment:
+   fixed`, which iOS Safari ignores — there it falls back to scrolling, and the
+   glows get positioned against the whole document instead of the viewport,
+   which throws them off-screen. A fixed element is sized by the viewport
+   everywhere. */
+body::before {
+  content: "";
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+}
+
+/* Light: folded silk. Mirrored pairs of soft diagonal bands read as creases;
+   the wash on top keeps the middle clear so the folds gather at the edges. */
+body::before {
+  background:
+    radial-gradient(900px 680px at 50% 44%,
+      rgba(255,255,255,.95), rgba(255,255,255,.45) 34%, rgba(255,255,255,0) 60%),
+    linear-gradient(  38deg, transparent  8%, rgba(188,198,214,.34) 21%, transparent 34%),
+    linear-gradient(  38deg, transparent 40%, rgba(188,198,214,.20) 52%, transparent 64%),
+    linear-gradient(  38deg, transparent 72%, rgba(188,198,214,.26) 84%, transparent 96%),
+    linear-gradient( -38deg, transparent  6%, rgba(188,198,214,.30) 19%, transparent 32%),
+    linear-gradient( -38deg, transparent 42%, rgba(188,198,214,.19) 54%, transparent 66%),
+    linear-gradient( -38deg, transparent 74%, rgba(188,198,214,.24) 86%, transparent 98%),
+    linear-gradient(  66deg, transparent 24%, rgba(196,205,220,.19) 37%, transparent 50%),
+    linear-gradient( -66deg, transparent 26%, rgba(196,205,220,.17) 39%, transparent 52%),
+    var(--paper);
+}
+
+/* Dark: the night sky. Stars sit under the glows, so they fade out beneath the
+   bright bloom overhead the way real starlight does near a light source. */
+:root[data-theme="dark"] body::before {
+  background:
+    radial-gradient(1250px 720px at 50% -16%, var(--glow-white), transparent 60%),
+    radial-gradient( 980px 820px at 88%   6%, var(--glow-blue),  transparent 58%),
+    radial-gradient(1050px 780px at -8%  94%, var(--glow-pale),  transparent 62%),
+    var(--stars-near),
+    var(--stars-far),
+    var(--paper);
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat, repeat;
+  background-size: auto, auto, auto, 1300px 1000px, 900px 700px, auto;
+}
+
+body {
+  /* short pages (Skills, Education) would otherwise leave the footer floating
+     mid-screen with dead space under it */
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: clamp(1.0625rem, 1rem + .25vw, 1.125rem);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img, svg { display: block; max-width: 100%; }
+ul, ol { list-style: none; padding: 0; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+code {
+  font-family: var(--mono); font-size: .88em;
+  background: var(--clay-soft); color: var(--clay);
+  padding: .08em .25em; border-radius: 2px;
+}
+
+::selection { background: var(--accent); color: var(--paper); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.skip {
+  position: absolute; left: 1rem; top: -4rem; z-index: 100;
+  background: var(--ink); color: var(--paper); padding: .6rem 1rem;
+  font: 400 .8125rem/1 var(--mono);
+  transition: top .2s var(--ease);
+}
+.skip:focus { top: 1rem; }
+
+/* a little tooth, so the gradient doesn't band on wide screens */
+.grain {
+  position: fixed; inset: -50%; z-index: 999; pointer-events: none;
+  opacity: .16; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:root[data-theme="dark"] .grain { opacity: .06; mix-blend-mode: screen; }
+
+/* ── Shared ──────────────────────────────────────────────────────────────── */
+.intro, .block, .foot-inner {
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+h1, h2, h3 { font-weight: 400; }
+
+h2 {
+  font-family: var(--display);
+  font-variation-settings: "opsz" 48, "wght" 500, "SOFT" 60, "WONK" 0;
+  font-size: clamp(1.375rem, 1.1rem + 1.1vw, 1.75rem);
+  letter-spacing: -.012em;
+  padding-bottom: .6rem;
+  margin-bottom: .35rem;
+  border-bottom: 1px solid var(--clay-rule);
+}
+
+.ul {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-size: 100% 1px; background-repeat: no-repeat; background-position: 0 100%;
+  padding-bottom: 1px;
+  transition: background-size .4s var(--ease), color .3s;
+}
+.ul:hover { background-size: 0 1px; background-position: 100% 100%; color: var(--accent); }
+
+/* ── Top bar ─────────────────────────────────────────────────────────────── */
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: baseline; flex-wrap: nowrap; gap: var(--gutter);
+  padding-block: 1.1rem .95rem;
+  padding-inline: max(var(--gutter), calc((100% - var(--wrap)) / 2));
+  border-bottom: 1px solid var(--ink-12);
+  background: color-mix(in srgb, var(--paper) 78%, transparent);
+  backdrop-filter: blur(10px);
+}
+.topbar .me {
+  font-family: var(--display);
+  font-variation-settings: "opsz" 18, "wght" 600, "SOFT" 50, "WONK" 0;
+  font-size: 1.0625rem; margin-right: auto;
+  flex: 0 0 auto;
+}
+/* one row at every width: the nav scrolls sideways rather than dropping
+   below the name. min-width:0 is what lets a flex item shrink past its
+   content and scroll. */
+.topbar nav {
+  display: flex; gap: clamp(.75rem, 2vw, 1.6rem);
+  min-width: 0; overflow-x: auto;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.topbar nav::-webkit-scrollbar { display: none; }
+.topbar nav a {
+  font-size: .9375rem; color: var(--ink-60);
+  padding-bottom: 2px; white-space: nowrap; transition: color .25s;
+}
+.topbar nav a:hover { color: var(--accent); }
+.topbar nav a[aria-current="page"] {
+  color: var(--ink);
+  border-bottom: 1px solid var(--clay);
+}
+
+/* the toggle shows one label or the other with no JS, so it can't flash the
+   wrong word before the script runs */
+.theme {
+  display: inline-flex; align-items: baseline; gap: .4rem; flex: 0 0 auto;
+  font: 400 .75rem/1 var(--mono); color: var(--clay);
+  transition: color .25s;
+}
+.theme .dot {
+  width: 8px; height: 8px; border-radius: 50%; align-self: center;
+  border: 1px solid currentColor; background: currentColor;
+}
+:root[data-theme="dark"] .theme .dot { background: transparent; }
+:root[data-theme="dark"] [data-when-light] { display: none; }
+:root:not([data-theme="dark"]) [data-when-dark] { display: none; }
+.theme:hover { color: var(--accent); }
+
+@media (max-width: 760px) {
+  .topbar { gap: 1rem; }
+  .theme { font-size: .6875rem; }
+  .topbar nav { gap: .85rem; }
+  .topbar nav a { font-size: .875rem; }
+}
+
+/* A soft right edge, so a nav that runs off-screen looks scrollable. The class
+   is set by JS only when the nav actually overflows — keyed to a width instead,
+   it fades the last item on screens where everything already fits. */
+.topbar nav.is-scrollable {
+  -webkit-mask-image: linear-gradient(to right, #000 86%, transparent);
+          mask-image: linear-gradient(to right, #000 86%, transparent);
+}
+
+/* ── Intro ───────────────────────────────────────────────────────────────
+   Left: who you are and how to reach you. Right: the longer read. */
+.intro {
+  padding-top: clamp(2.5rem, 7vh, 4.5rem);
+  padding-bottom: var(--stack);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+/* the circular frame — drop an <img> inside .avatar-slot and it fills it */
+.avatar { margin: 0 0 1.4rem; }
+.avatar-slot {
+  width: clamp(104px, 11vw, 140px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid var(--clay-rule);
+  background:
+    repeating-linear-gradient(45deg, var(--clay-soft) 0 1px, transparent 1px 11px),
+    rgba(255, 255, 255, .03);
+  display: grid; place-items: center;
+  font: 400 .75rem/1 var(--mono); color: var(--clay);
+  transition: border-color .4s var(--ease);
+}
+:root:not([data-theme="dark"]) .avatar-slot { background:
+    repeating-linear-gradient(45deg, var(--clay-soft) 0 1px, transparent 1px 11px),
+    rgba(22, 24, 28, .035); }
+.avatar-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.avatar:hover .avatar-slot { border-color: var(--clay); }
+
+.intro h1 {
+  font-family: var(--display);
+  font-variation-settings: "opsz" 96, "wght" 450, "SOFT" 70, "WONK" 1;
+  font-size: clamp(2.25rem, 1.5rem + 3.1vw, 3.75rem);
+  line-height: 1.02; letter-spacing: -.03em;
+}
+
+.lede {
+  margin-top: .9rem; max-width: 40ch;
+  font-size: clamp(1.0625rem, 1rem + .3vw, 1.1875rem);
+  line-height: 1.5; color: var(--ink-60); text-wrap: pretty;
+}
+
+.vitals { margin-top: 1.9rem; display: grid; }
+.vitals div {
+  display: grid; grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: clamp(.75rem, 2vw, 1.5rem);
+  padding: .65rem 0; border-bottom: 1px solid var(--ink-12);
+}
+.vitals div:first-child { border-top: 1px solid var(--ink-12); }
+.vitals dt { font: 400 .8125rem/1.8 var(--mono); color: var(--clay); }
+.vitals dd { font-size: .9375rem; }
+
+.intro-about { padding-top: .35rem; }
+.intro-about p { max-width: 52ch; text-wrap: pretty; }
+.intro-about p + p { margin-top: 1.1rem; }
+.intro-about h2 { margin-bottom: 1.3rem; }
+
+@media (max-width: 860px) {
+  .intro { grid-template-columns: 1fr; gap: clamp(1.75rem, 5vh, 2.75rem); }
+  .intro-about { padding-top: 0; }
+}
+@media (max-width: 640px) {
+  .vitals div { grid-template-columns: 1fr; gap: .2rem; }
+}
+
+main { flex: 1 0 auto; }
+footer { flex-shrink: 0; }
+
+/* ── Section pages ───────────────────────────────────────────────────────
+   Each section now has a page of its own, so it gets room to breathe. */
+.page {
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding: clamp(2.75rem, 8vh, 5rem) var(--gutter) var(--stack);
+}
+
+.page-title {
+  font-family: var(--display);
+  font-variation-settings: "opsz" 72, "wght" 480, "SOFT" 65, "WONK" 1;
+  font-size: clamp(1.875rem, 1.3rem + 2.4vw, 2.875rem);
+  line-height: 1.04; letter-spacing: -.025em; font-weight: 400;
+  padding-bottom: .75rem;
+  margin-bottom: clamp(1.75rem, 4vh, 2.75rem);
+  border-bottom: 1px solid var(--clay-rule);
+}
+
+.block { padding-bottom: 0; }
+
+/* Projects */
+.projects li { border-bottom: 1px solid var(--ink-12); }
+.projects a {
+  display: block; padding: 1.1rem 0;
+  transition: padding-left .35s var(--ease), background-color .35s var(--ease);
+}
+.projects a:hover { padding-left: .6rem; background: var(--accent-soft); }
+
+.p-head { display: flex; align-items: baseline; gap: .75rem; }
+.p-name {
+  font-family: var(--display);
+  font-variation-settings: "opsz" 36, "wght" 500, "SOFT" 55, "WONK" 0;
+  font-size: 1.1875rem; letter-spacing: -.01em;
+}
+.projects a:hover .p-name { color: var(--accent); }
+.p-year { font: 400 .8125rem/1 var(--mono); color: var(--clay); margin-left: auto; }
+.p-note { display: block; margin-top: .25rem; color: var(--ink-60); font-size: .9375rem; }
+.p-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .55rem; }
+.p-tags b {
+  font: 400 .75rem/1 var(--mono); font-weight: 400; color: var(--clay);
+  border: 1px solid var(--clay-rule); padding: .25rem .45rem; border-radius: 2px;
+}
+
+/* the arrow only shows on hover, so the row stays quiet until you reach it */
+.p-go {
+  margin-left: auto; color: var(--accent);
+  opacity: 0; transform: translateX(-4px);
+  transition: opacity .3s var(--ease), transform .3s var(--ease);
+}
+.projects a:hover .p-go, .projects a:focus-visible .p-go { opacity: 1; transform: none; }
+.p-go + .p-year { margin-left: 1rem; }
+
+/* ── CV page ─────────────────────────────────────────────────────────────── */
+.cv .page-title { margin-bottom: .9rem; }
+
+.cv-top {
+  max-width: 54ch;
+  margin-bottom: clamp(2rem, 5vh, 3rem);
+  font-size: .9375rem; color: var(--ink-60); text-wrap: pretty;
+}
+
+.cv h2 {
+  font-size: clamp(1.125rem, 1rem + .55vw, 1.375rem);
+  padding-bottom: .5rem;
+  margin-bottom: .1rem;
+  border-bottom: 1px solid var(--clay-rule);
+}
+.cv h2 + .roles > li:first-child,
+.cv h2 + .skills div:first-child { border-top: 0; }
+.cv h2:not(:first-of-type) { margin-top: clamp(2.25rem, 5vh, 3.25rem); }
+
+/* a CV is the page most likely to be printed */
+@media print {
+  .cv-top { display: none; }
+  .cv h2 { break-after: avoid; }
+  .cv .roles > li { break-inside: avoid; }
+}
+
+/* ── Project detail pages ────────────────────────────────────────────────── */
+.back {
+  font: 400 .8125rem/1 var(--mono);
+  margin-bottom: clamp(1.5rem, 4vh, 2.25rem);
+}
+.back a {
+  color: var(--ink-60);
+  transition: color .25s;
+}
+.back a:hover { color: var(--accent); }
+
+.detail-lede {
+  max-width: 54ch; margin-top: -.4rem;
+  font-size: clamp(1.0625rem, 1rem + .35vw, 1.1875rem);
+  line-height: 1.5; color: var(--ink-60); text-wrap: pretty;
+}
+
+.detail-facts { margin-top: clamp(1.75rem, 4vh, 2.5rem); display: grid; }
+.detail-facts div {
+  display: grid; grid-template-columns: 10.5rem minmax(0, 1fr);
+  gap: clamp(.75rem, 2.5vw, 2rem);
+  padding: .7rem 0; border-bottom: 1px solid var(--ink-12);
+}
+.detail-facts div:first-child { border-top: 1px solid var(--ink-12); }
+.detail-facts dt { font: 400 .8125rem/1.8 var(--mono); color: var(--clay); }
+.detail-facts dd { font-size: .9375rem; }
+
+/* drop an <img> inside .shot-slot and it fills the frame */
+.shot { margin: clamp(2rem, 5vh, 3rem) 0 0; }
+.shot-slot {
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--clay-rule);
+  background:
+    repeating-linear-gradient(45deg, var(--clay-soft) 0 1px, transparent 1px 12px),
+    rgba(255, 255, 255, .025);
+  display: grid; place-items: center;
+  font: 400 .75rem/1 var(--mono); color: var(--clay);
+}
+:root:not([data-theme="dark"]) .shot-slot { background:
+    repeating-linear-gradient(45deg, var(--clay-soft) 0 1px, transparent 1px 12px),
+    rgba(22, 24, 28, .03); }
+.shot-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.shot figcaption {
+  margin-top: .7rem; font: 400 .75rem/1.6 var(--mono); color: var(--ink-60);
+}
+
+.detail-prose { margin-top: clamp(2.25rem, 6vh, 3.5rem); }
+.detail-prose h2 {
+  font-size: clamp(1.1875rem, 1.05rem + .6vw, 1.4375rem);
+  padding-bottom: .5rem; margin-bottom: .9rem;
+}
+.detail-prose h2:not(:first-child) { margin-top: clamp(2rem, 5vh, 3rem); }
+.detail-prose p { max-width: 62ch; text-wrap: pretty; }
+
+@media (max-width: 640px) {
+  .detail-facts div { grid-template-columns: 1fr; gap: .2rem; }
+}
+
+/* Experience & Education share one shape */
+.roles > li {
+  display: grid; grid-template-columns: 10.5rem minmax(0, 1fr);
+  gap: clamp(.75rem, 2.5vw, 2rem);
+  padding: 1.35rem 0; border-bottom: 1px solid var(--ink-12);
+}
+.r-when { font: 400 .8125rem/1.8 var(--mono); color: var(--clay); }
+.r-body h3 {
+  font-family: var(--display);
+  font-variation-settings: "opsz" 30, "wght" 500, "SOFT" 55, "WONK" 0;
+  font-size: 1.125rem; letter-spacing: -.008em;
+}
+.r-where { color: var(--ink-60); font-size: .9375rem; margin-top: .1rem; }
+.r-body ul { margin-top: .6rem; display: grid; gap: .35rem; }
+.r-body ul li {
+  position: relative; padding-left: 1.1rem;
+  font-size: .9375rem; max-width: 60ch; text-wrap: pretty;
+}
+.r-body ul li::before {
+  content: "–"; position: absolute; left: 0; color: var(--clay);
+}
+@media (max-width: 640px) {
+  .roles > li { grid-template-columns: 1fr; gap: .4rem; }
+}
+
+/* Skills */
+.skills { display: grid; }
+.skills div {
+  display: grid; grid-template-columns: 10.5rem minmax(0, 1fr);
+  gap: clamp(.75rem, 2.5vw, 2rem);
+  padding: .85rem 0; border-bottom: 1px solid var(--ink-12);
+}
+.skills dt { font: 400 .8125rem/1.8 var(--mono); color: var(--clay); }
+.skills dd { font-size: .9375rem; }
+@media (max-width: 640px) {
+  .skills div { grid-template-columns: 1fr; gap: .2rem; }
+}
+
+/* ── Footer ──────────────────────────────────────────────────────────────── */
+footer {
+  position: relative;
+  /* translucent, so the stars behind it keep going rather than stopping dead
+     at the seam; the black deepens the panel without hiding them */
+  background: rgba(22, 24, 28, .045);
+  border-top: 1px solid var(--ink-12);
+  padding: var(--stack) 0 clamp(2rem, 5vh, 3rem);
+}
+:root[data-theme="dark"] footer {
+  background:
+    radial-gradient(900px 420px at 50% 0%, rgba(86, 126, 186, .07), transparent 68%),
+    rgba(4, 6, 10, .55);
+}
+.foot-inner { position: relative; z-index: 1; }
+
+.links {
+  display: flex; flex-wrap: wrap; gap: 1.25rem;
+  font-size: 1rem; padding-top: 1rem;
+}
+
+.fine {
+  margin-top: clamp(2.5rem, 6vh, 4rem);
+  padding-top: 1.1rem; border-top: 1px solid var(--clay-rule);
+  font: 400 .75rem/1.6 var(--mono); color: var(--ink-60);
+}
+
+.sprig {
+  position: absolute; right: clamp(.5rem, 6vw, 4rem); bottom: 0;
+  width: clamp(72px, 9vw, 120px); height: auto;
+  color: var(--clay); opacity: .3; pointer-events: none;
+}
+@media (max-width: 720px) { .sprig { width: 70px; right: -.5rem; opacity: .2; } }
+
+/* ── Motion ──────────────────────────────────────────────────────────────── */
+.rise { opacity: 0; animation: rise .85s var(--ease) both; animation-delay: var(--d, 0s); }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+.js .reveal { opacity: 0; transform: translateY(10px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.js .reveal.is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .rise { animation: none; opacity: 1; }
+  * { transition-duration: .01ms !important; }
+}
+
+/* ── Print ───────────────────────────────────────────────────────────────── */
+@media print {
+  .grain, .topbar, .sprig { display: none; }
+  body { background: #fff; color: #000; }
+  .roles > li, .projects li { page-break-inside: avoid; }
+}

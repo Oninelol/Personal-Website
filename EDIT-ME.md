@@ -1,0 +1,228 @@
+# What to change, and where
+
+Everything you'd normally edit is in **`index.html`**. Open it in any text
+editor (TextEdit works; VS Code is nicer), change the words between the tags,
+leave the tags alone, save, refresh.
+
+## The five pages
+
+| File | What's on it |
+|---|---|
+| `index.html` | Home: your photo, name, summary, and the Based / Education / Email / Résumé rows on the left; About on the right |
+| `projects.html` | The list — one `<li>` per project: name, year, one line, tags |
+| `project-1.html` … `-3.html` | One page per project, opened by clicking its row |
+| `experience.html` | One `<li>` per role: dates, title, place, bullets |
+| `skills.html` | Four rows — change the labels on the left to whatever fits you |
+| `cv.html` | The whole CV in text: Education, Experience, Projects, Skills, Awards |
+
+Your contact details and your degree live only on the home page, as rows in
+that same list. The Résumé row offers both: **Read the CV** goes to `cv.html`,
+**PDF ↓** downloads `assets/resume.pdf`. If your education ever needs more than one line — a second
+degree, awards, coursework — copy `skills.html` to `education.html`, give it
+the Experience markup, and add it back to the nav.
+
+The footer is just the colophon and the sprig.
+
+Clicking a project row opens its own page. Each project page has a back link,
+a facts table, a picture, and three short sections to fill in: **What it does**,
+**How it works**, **What I'd change**.
+
+### The CV page and the section pages overlap — on purpose
+
+`cv.html` repeats what's on Projects, Experience and Skills. That's what a CV
+is: the complete version in one place, for someone who wants to read it
+straight through or print it. The section pages are for browsing.
+
+The cost is that an edit in one place needs making in the other. If keeping
+them in step becomes a chore, pick one as the real version and cut the other
+down to a pointer.
+
+The CV page prints cleanly — the nav, the sprig, the background and the
+"there's also a PDF" line are all dropped, and headings won't be orphaned at
+the foot of a page. Worth checking with your browser's print preview before
+you rely on the PDF.
+
+### The shared header and footer
+
+Every page carries its own copy of the `<head>`, the top bar and the footer.
+There's no build step here, so nothing generates them — **if you change a nav
+link, your name, or the footer line, you have to change it in all eight files.**
+
+There's a comment above the header in each file reminding you. If this starts
+to annoy you, that's the point at which a static site generator earns its
+keep; until then, copying is less trouble than a build tool.
+
+The `aria-current="page"` on one nav link is what underlines the page you're
+on. If you add a page, give its link that attribute in its own file and leave
+it off in the other four.
+
+## Writing it
+
+The headings are deliberately plain — **About**, **Projects**, **Skills**.
+Don't turn them into slogans; the sections say what they are and the content
+does the talking.
+
+Same for the sentence under your name. One or two lines: what you're studying,
+where, and what you want next.
+
+## Common edits
+
+**Add a project.** Two steps, because a project is now a row *and* a page:
+
+1. Copy one of the `project-N.html` files to a new name — `pathfinder.html`,
+   say. Rename it to whatever you'd like in the URL; the file name is what
+   people see in the address bar, so `wheel-encoder.html` reads better than
+   `project-4.html`. Change its `<h1>`, the facts table and the three sections.
+2. In `projects.html`, copy a whole `<li>…</li>` and point its `href` at the
+   file you just made.
+
+If you rename an existing project page, update its `href` in `projects.html`
+too, or the row will lead to a missing page.
+
+**Remove a project.** Delete its `<li>` from `projects.html` and delete its
+`project-N.html` file. Leaving the file behind is harmless but it stays
+reachable by anyone who has the URL.
+
+**A project picture.** Save it into `assets/`, then on the project page replace
+the contents of `<div class="shot-slot">`:
+
+```html
+<div class="shot-slot"><img src="assets/pathfinder.png" alt="Pathfinder running"></div>
+```
+
+Keep the `<div>` — it's the frame, and it holds a 16:10 shape so the page
+doesn't jump around while the image loads. The image is cropped to fill it.
+
+**Add a role.** Copy an `<li>` from `class="roles"`. One or two bullets each —
+three starts to look like padding. Experience and Education use the same
+markup, so you can copy between them.
+
+**Add a skills row.** Copy one `<div>` from `class="skills"`. The left side is
+the label, the right is a plain comma-separated list.
+
+**Drop a section.** Delete the whole `<section>` and its link in the `<nav>`.
+
+## The top bar
+
+Your name, a **Home** link, the section links, **CV** and the light/dark
+toggle sit on one row at every width. The page you're on is underlined in clay.
+
+There are two ways back to the start page on purpose: your name on the left,
+and the Home link in the nav. The name is the convention; the Home link is the
+one people actually look for. Home is first in the nav so it stays visible on a
+phone without scrolling the bar sideways.
+
+Only one element carries `aria-current="page"` — the Home nav link on the home
+page. The name is a plain link, so a screen reader doesn't announce the current
+page twice.
+
+When the window is too narrow for all four links, the nav scrolls sideways
+rather than dropping to a second row, and a soft fade appears at its right edge
+to show there's more. That fade is switched on by a line in `js/main.js` that
+measures whether the nav actually overflows — tying it to a screen width
+instead would fade the last link on screens where everything already fits.
+
+To add a page: copy one of the section files, change its `<h1 class="page-title">`
+and its content, then add a link to it in the nav of every page — and give that
+link `aria-current="page"` **only** in the new file.
+
+## Your photo
+
+It's a circular frame at the top of the left column. Save your picture as
+`assets/portrait.jpg`, then find `<div class="avatar-slot">` and replace its
+contents:
+
+```html
+<div class="avatar-slot"><img src="assets/portrait.jpg" alt="Alex Zhong"></div>
+```
+
+Keep the `<div>` — it's the circle. The image is cropped to fill it with
+`object-fit: cover`, so a square-ish photo works best; anything very wide or
+very tall will be trimmed at the sides.
+
+To change the size, edit `width` on `.avatar-slot` in `css/style.css`. It stays
+a circle on its own, since the height follows from `aspect-ratio: 1`.
+
+## Your résumé
+
+Save it as `assets/resume.pdf`. Two links already point there — one in the
+intro, one in the footer.
+
+## Colours and type
+
+There are two schemes and a toggle in the top bar. **Dark is the default** —
+the page opens dark even if the visitor's system is set to light, and the
+choice is remembered once they switch. To default to light instead, swap
+`"light" : "dark"` in the small script at the top of `index.html`.
+
+That script sets the scheme before the page paints, which is why there's no
+white flash for someone who last chose dark. The toggle's two labels are both
+in the HTML with CSS hiding one, so the wrong word can't flash either.
+
+The two accents each have a job, in both schemes:
+
+- **`--clay`** owns the left-hand label column (Based / Email / dates / skill
+  labels), the rule under every heading, the `–` list markers, the project
+  years and tags, and the sprig in the footer.
+- **`--accent`** owns anything you can act on: links, hover, focus.
+
+Light uses a darker clay (`#8B4A24`) than dark mode does. That isn't a whim —
+in light mode the labels can land on one of the background folds, and the
+lighter terracotta failed WCAG AA there.
+
+### The background
+
+**Light — folded silk.** Mirrored pairs of soft diagonal bands read as creases
+in cloth, with a white wash on top that keeps the middle clear so the folds
+gather toward the edges. Each band is a `linear-gradient` with transparent
+ends; the mirrored angles (`38deg` / `-38deg`) are what make them converge.
+
+To make the folds more pronounced, raise the alphas on those bands — but see
+the warning below first. To soften them, shrink the wash's radius so it clears
+a wider area.
+
+**Dark — a night sky.** A cool white bloom overhead, one quiet blue glow upper
+right, a neutral lift lower left, over near-black. The stars are two SVG tiles,
+`--stars-far` (120 small faint ones, 900×700) and `--stars-near` (34 larger,
+1300×1000). Two tile sizes means their repeats fall out of step, so the pattern
+never resolves into a grid.
+
+The stars sit *below* the glows in the layer order, which is why they fade
+beneath the bright bloom — the same thing real starlight does near a light
+source.
+
+Both backdrops live on a fixed layer (`body::before`) rather than on the body's
+own background. iOS Safari ignores `background-attachment: fixed`, and the
+glows would end up positioned against the whole document instead of the
+viewport, throwing them off-screen.
+
+The footer is translucent in both schemes, so the folds and the starfield carry
+on through it instead of stopping at the seam.
+
+The film grain is the one piece that isn't decoration: large smooth gradients
+band into visible stripes on wide displays, and noise breaks the bands up. It
+multiplies in light and screens in dark.
+
+### If you change the colours
+
+Everything here was measured, in both schemes, against the plain background
+**and** against the background's worst point — the brightest part of the dark
+glow, and the darkest fold overlap in light. All of it passes WCAG AA.
+
+Two things will quietly break that:
+
+- **Darkening the light-mode folds.** Where three bands overlap they compound.
+  At the original values the fold reached `rgb(183,192,206)` and the clay
+  labels fell to 3.03:1, well under the 4.5 minimum.
+- **Lightening `--glow-white`** in dark mode. That's where contrast is
+  tightest there.
+
+Three typefaces, loaded in the `<link>` at the top of `index.html`: **Fraunces**
+for headings, **Alegreya Sans** for text, **Courier Prime** for dates and
+labels.
+
+## One thing about caching
+
+The stylesheet is linked as `css/style.css?v=29`. If you redeploy and your
+changes don't appear, bump that number (`?v=30`) in **every** page for both the CSS and the
+`js/main.js` line. That forces browsers to fetch the new file.
