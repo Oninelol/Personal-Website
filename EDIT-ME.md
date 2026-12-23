@@ -21,7 +21,7 @@ that same list. The Résumé row offers both: **Read the CV** goes to `cv.html`,
 degree, awards, coursework — copy `skills.html` to `education.html`, give it
 the Experience markup, and add it back to the nav.
 
-The footer is just the colophon and the sprig.
+The footer is just the colophon.
 
 Clicking a project row opens its own page. Each project page has a back link,
 a facts table, a picture, and three short sections to fill in: **What it does**,
@@ -37,7 +37,7 @@ The cost is that an edit in one place needs making in the other. If keeping
 them in step becomes a chore, pick one as the real version and cut the other
 down to a pointer.
 
-The CV page prints cleanly — the nav, the sprig, the background and the
+The CV page prints cleanly — the nav, the background and the
 "there's also a PDF" line are all dropped, and headings won't be orphaned at
 the foot of a page. Worth checking with your browser's print preview before
 you rely on the PDF.
@@ -105,22 +105,31 @@ the label, the right is a plain comma-separated list.
 ## The top bar
 
 Your name, a **Home** link, the section links, **CV** and the light/dark
-toggle sit on one row at every width. The page you're on is underlined in clay.
+toggle sit on one row down to 480px wide. Below that the nav drops to a row of
+its own under the name, and the toggle stays up beside the name. The page
+you're on is underlined in clay.
 
 There are two ways back to the start page on purpose: your name on the left,
 and the Home link in the nav. The name is the convention; the Home link is the
-one people actually look for. Home is first in the nav so it stays visible on a
-phone without scrolling the bar sideways.
+one people actually look for. Home is first in the nav so it reads first on a
+phone.
 
 Only one element carries `aria-current="page"` — the Home nav link on the home
 page. The name is a plain link, so a screen reader doesn't announce the current
 page twice.
 
-When the window is too narrow for all four links, the nav scrolls sideways
-rather than dropping to a second row, and a soft fade appears at its right edge
-to show there's more. That fade is switched on by a line in `js/main.js` that
-measures whether the nav actually overflows — tying it to a screen width
-instead would fade the last link on screens where everything already fits.
+All five links can't share a row with the name and the toggle below about
+465px — measured, not guessed — so at 480px the nav moves to a row of its own
+and all five stay visible, down to 320px and narrower. `flex-basis: 100%` is
+what forces the break; `order: 3` keeps the toggle on the first row instead of
+pushing it down to a third.
+
+`overflow-x: auto` stays on the nav as a fallback for anything narrower still,
+and with it a soft fade at the right edge. That fade is switched on by a line in
+`js/main.js` that measures whether the nav actually overflows — tying it to a
+screen width instead would fade the last link on screens where everything
+already fits. Since the break landed, the fallback only applies to very narrow
+screens, so you'll rarely see the fade.
 
 To add a page: copy one of the section files, change its `<h1 class="page-title">`
 and its content, then add a link to it in the nav of every page — and give that
@@ -163,7 +172,7 @@ The two accents each have a job, in both schemes:
 
 - **`--clay`** owns the left-hand label column (Based / Email / dates / skill
   labels), the rule under every heading, the `–` list markers, the project
-  years and tags, and the sprig in the footer.
+  years and tags.
 - **`--accent`** owns anything you can act on: links, hover, focus.
 
 Light uses a darker clay (`#8B4A24`) than dark mode does. That isn't a whim —
@@ -203,6 +212,21 @@ The film grain is the one piece that isn't decoration: large smooth gradients
 band into visible stripes on wide displays, and noise breaks the bands up. It
 multiplies in light and screens in dark.
 
+### The circuit traces
+
+The edge tiles have separate seeds and repeat every 920px on a fixed
+backdrop. Pins fan out through 45° doglegs, horizontal and vertical runs,
+and occasional branches to filled pads or open vias. A single four-sided
+chip sits behind the content.
+
+To change the layout, edit the seeds in `scripts/generate_circuits.py` and
+run `python3 scripts/generate_circuits.py` from the site directory. It rewrites
+the three `assets/circuit-*.svg` files. The site serves those files directly.
+
+The mask on `body::after` fades the artwork to 12% in light and 8% in dark
+under the content column. The layer is hidden at widths of 64rem or less
+and in print. Keep the center faint to preserve text contrast.
+
 ### If you change the colours
 
 Everything here was measured, in both schemes, against the plain background
@@ -223,6 +247,6 @@ labels.
 
 ## One thing about caching
 
-The stylesheet is linked as `css/style.css?v=29`. If you redeploy and your
-changes don't appear, bump that number (`?v=30`) in **every** page for both the CSS and the
+The stylesheet is linked as `css/style.css?v=33`. If you redeploy and your
+changes don't appear, bump that number (`?v=34`) in **every** page for both the CSS and the
 `js/main.js` line. That forces browsers to fetch the new file.

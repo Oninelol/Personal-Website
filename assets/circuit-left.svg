@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="262" height="920"
+  viewBox="0 0 262 920" color="#8497B2">
+<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(16 215)">
+<g transform="rotate(0) translate(36 0)">
+<g opacity="1" stroke-width="1.65">
+  <polyline points="52,-51 61,-60 61.00,-88.40"/>
+  <circle cx="61" cy="-91" r="2.6" fill="none"/>
+</g>
+<circle cx="52" cy="-51" r="2" fill="currentColor"/>
+<g opacity="0.78" stroke-width="1.45">
+  <polyline points="0,-27 9,-27 33,-51 108.20,-51.00"/>
+  <circle cx="112" cy="-51" r="3.8" fill="currentColor"/>
+</g>
+<g opacity="1" stroke-width="1.65">
+  <polyline points="0,-18 14,-18 30,-34 147.40,-34.00"/>
+  <circle cx="150" cy="-34" r="2.6" fill="currentColor"/>
+</g>
+<g opacity="0.9" stroke-width="1.65">
+  <polyline points="0,-9 18,-9 26,-17 115,-17 120,-22 129.80,-22.00"/>
+  <circle cx="133" cy="-22" r="3.2" fill="none"/>
+</g>
+<g opacity="0.66" stroke-width="1.25">
+  <polyline points="0,0 152.80,0.00"/>
+  <circle cx="156" cy="0" r="3.2" fill="currentColor"/>
+</g>
+<g opacity="0.78" stroke-width="1.65">
+  <polyline points="0,9 18,9 26,17 139.20,17.00"/>
+  <circle cx="143" cy="17" r="3.8" fill="currentColor"/>
+</g>
+<g opacity="0.66" stroke-width="1.45">
+  <polyline points="0,18 16,18 32,34 113,34 119,40 131.40,40.00"/>
+  <circle cx="134" cy="40" r="2.6" fill="currentColor"/>
+</g>
+<g opacity="0.66" stroke-width="1.25">
+  <polyline points="0,27 10,27 34,51 122,51 134,63 134.00,84.20"/>
+  <circle cx="134" cy="88" r="3.8" fill="none"/>
+</g>
+</g>
+<g transform="rotate(90) translate(36 0)">
+<g opacity="0.66" stroke-width="1.45">
+  <polyline points="0,-24 15,-24 31,-40 71,-40 84,-53 84.00,-76.40"/>
+  <circle cx="84" cy="-79" r="2.6" fill="currentColor"/>
+</g>
+<g opacity="0.9" stroke-width="1.45">
+  <polyline points="0,-12 17,-12 25,-20 122.20,-20.00"/>
+  <circle cx="126" cy="-20" r="3.8" fill="currentColor"/>
+</g>
+<g opacity="0.78" stroke-width="1.45">
+  <polyline points="0,0 99.20,0.00"/>
+  <circle cx="103" cy="0" r="3.8" fill="none"/>
+</g>
+<g opacity="1" stroke-width="1.45">
+  <polyline points="0,12 18,12 26,20 95.40,20.00"/>
+  <circle cx="98" cy="20" r="2.6" fill="currentColor"/>
+</g>
+<g opacity="0.78" stroke-width="1.65">
+  <polyline points="48,40 58,50 58.00,70.40"/>
+  <circle cx="58" cy="73" r="2.6" fill="none"/>
+</g>
+<circle cx="48" cy="40" r="2" fill="currentColor"/>
+<g opacity="0.9" stroke-width="1.65">
+  <polyline points="0,24 16,24 32,40 121.40,40.00"/>
+  <circle cx="124" cy="40" r="2.6" fill="currentColor"/>
+</g>
+</g>
+<g transform="rotate(270) translate(36 0)">
+<g opacity="0.66" stroke-width="1.25">
+  <polyline points="0,-24 15,-24 31,-40 59,-40 69,-50 69.00,-73.40"/>
+  <circle cx="69" cy="-76" r="2.6" fill="currentColor"/>
+</g>
+<g opacity="0.78" stroke-width="1.25">
+  <polyline points="0,-12 19,-12 27,-20 78.40,-20.00"/>
+  <circle cx="81" cy="-20" r="2.6" fill="currentColor"/>
+</g>
+<g opacity="0.9" stroke-width="1.25">
+  <polyline points="0,0 76.20,0.00"/>
+  <circle cx="80" cy="0" r="3.8" fill="currentColor"/>
+</g>
+<g opacity="0.9" stroke-width="1.45">
+  <polyline points="0,12 19,12 27,20 78,20 86,28 97.40,28.00"/>
+  <circle cx="100" cy="28" r="2.6" fill="none"/>
+</g>
+<g opacity="0.66" stroke-width="1.65">
+  <polyline points="0,24 16,24 32,40 76,40 85,49 85.00,70.20"/>
+  <circle cx="85" cy="74" r="3.8" fill="none"/>
+</g>
+</g>
+<rect x="-36" y="-36" width="72" height="72"
+  rx="7" fill="currentColor" fill-opacity=".42" stroke-opacity=".85" stroke-width="1.6"/>
+<circle cx="26" cy="-26" r="2.5" fill="currentColor" opacity=".72"/>
+</g>
+<g transform="translate(-39 665)">
+<g transform="rotate(0) translate(34 0)">
+<g opacity="0.9" stroke-width="1.65">
+  <polyline points="48,-38 62,-52 62.00,-71.40"/>
+  <circle cx="62" cy="-74" r="2.6" fill="currentColor"/>
+</g>
+<circle cx="48" cy="-38" r="2" fill="currentColor"/>
+<g opacity="0.66" stroke-width="1.65">
+  <polyline points="0,-22 13,-22 29,-38 148.40,-38.00"/>
+  <circle cx="151" cy="-38" r="2.6" fill="currentColor"/>
+</g>
+<g opacity="0.66" stroke-width="1.25">
+  <polyline points="0,-11 20,-11 28,-19 123.20,-19.00"/>
+  <circle cx="127" cy="-19" r="3.8" fill="none"/>
+</g>
+<g opacity="0.66" stroke-width="1.65">
+  <polyline points="0,0 125.80,0.00"/>
+  <circle cx="129" cy="0" r="3.2" fill="none"/>
+</g>
+<g opacity="0.9" stroke-width="1.25">
+  <polyline points="0,11 18,11 26,19 121,19 126,24 139.20,24.00"/>
+  <circle cx="143" cy="24" r="3.8" fill="none"/>
+</g>
+<g opacity="0.66" stroke-width="1.45">
+  <polyline points="0,22 13,22 29,38 128.80,38.00"/>
+  <circle cx="132" cy="38" r="3.2" fill="currentColor"/>
+</g>
+</g>
+<rect x="-34" y="-34" width="68" height="68"
+  rx="7" fill="currentColor" fill-opacity=".42" stroke-opacity=".85" stroke-width="1.6"/>
+<circle cx="24" cy="-24" r="2.5" fill="currentColor" opacity=".72"/>
+</g>
+</g>
+</svg>
