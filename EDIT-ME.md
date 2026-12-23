@@ -212,6 +212,49 @@ The film grain is the one piece that isn't decoration: large smooth gradients
 band into visible stripes on wide displays, and noise breaks the bands up. It
 multiplies in light and screens in dark.
 
+### The sky drifts
+
+The two tiles are the baseline and the fallback. When `js/main.js` runs and
+motion is allowed, it adds `.js-sky`, which blanks both tiles and hands the
+sky to `<canvas class="sky">`, where a star can carry its own speed, twinkle
+phase and trail instead of being frozen into a repeating image. If the script
+never runs — reduced motion, no canvas, this file missing — the tiles stay and
+the sky is simply still. That is the whole reduced-motion story: static stars,
+no drift, no twinkle, no trails.
+
+The handover happens at the *end* of the first drawn frame, so a failure
+leaves the static sky rather than no sky at all.
+
+What it does, all of it deliberately under the threshold of notice:
+
+- **Drift.** Every star travels the same heading, a little left and a little
+  down, at 0.18–0.46 CSS px/s — nearer (larger, brighter) stars faster. Measured
+  across a minute it comes out around 0.36 px/s. Nothing else on the page moves:
+  no parallax, nothing tied to scroll.
+- **Trails.** About one star in sixteen. The tail starts just inside the star's
+  own edge — measured from the centre, most of its length hides under the disc
+  and only a stub shows — and steps out in four fading pieces, so the star is
+  always at the leading tip. Length follows speed, so slower stars trail shorter.
+  A trail is only offered to a star of at least 0.32 alpha; hung off a dim one it
+  lands under the perceptual floor and is wasted work.
+- **Twinkle.** About one star in ten breathes between 55% and 100% of its own
+  brightness over 6–12s, each with a random starting phase. Never a blink, never
+  all the way out. The other nine hold steady.
+- **Quiet zone.** The canvas is masked with the same centre-column fade the
+  circuit layer uses, so the stars step back behind the reading column and stay
+  open in the margins. It is a gradient, not a box, so there is no rectangle to
+  notice. Below `64rem` there are no margins left to protect, so the fade lifts
+  to an even hush instead.
+
+To make it quieter, lower the `0.55` trail alpha in `skyDraw` or `twinkleShare`
+in the `SKY` block, in that order. Raising `fast` to make the trails more
+obvious is the wrong lever — it speeds up the whole sky to show off 3px of tail.
+
+The loop idles completely in light mode and while the tab is hidden, and the
+first frame after a resume integrates a zero delta, so nothing lurches forward
+to catch up. Density is per megapixel — 190 normally, 120 under 700px — so a
+phone draws proportionally fewer.
+
 ### The circuit traces
 
 The edge tiles have separate seeds and repeat every 920px on a fixed
@@ -241,12 +284,19 @@ Two things will quietly break that:
 - **Lightening `--glow-white`** in dark mode. That's where contrast is
   tightest there.
 
-Three typefaces, loaded in the `<link>` at the top of `index.html`: **Fraunces**
-for headings, **Alegreya Sans** for text, **Courier Prime** for dates and
-labels.
+Two typefaces, loaded in the `<link>` at the top of every page: **Fraunces**
+for everything read as language — headings and body copy both — and **Courier
+Prime** for dates, labels and tags. Keep it to two. Fraunces is a variable
+font, so the headings separate from the body on optical size and weight rather
+than on a third family.
+
+The body sets `font-variation-settings: "opsz" 14, "SOFT" 50, "WONK" 0`.
+`"wght"` is left out on purpose: `font-variation-settings` beats `font-weight`,
+so pinning a weight there would flatten every `<strong>` on the page. Each
+heading sets its own `opsz`, so none of them inherit the body's.
 
 ## One thing about caching
 
-The stylesheet is linked as `css/style.css?v=33`. If you redeploy and your
-changes don't appear, bump that number (`?v=34`) in **every** page for both the CSS and the
-`js/main.js` line. That forces browsers to fetch the new file.
+The stylesheet is linked as `css/style.css?v=36`. If you redeploy and your
+changes don't appear, bump that number (`?v=37`) in **every** page for both the
+CSS and the `js/main.js` line. That forces browsers to fetch the new file.
