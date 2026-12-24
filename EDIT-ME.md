@@ -8,20 +8,40 @@ leave the tags alone, save, refresh.
 
 | File | What's on it |
 |---|---|
-| `index.html` | Home: your photo, name, summary, and the Based / Education / Email / Résumé rows on the left; About on the right |
+| `index.html` | Home: your photo, name, one-line intro, availability, location and contact links on the left; About then Education on the right |
 | `projects.html` | The list — one `<li>` per project: name, year, one line, tags |
 | `project-1.html` … `-3.html` | One page per project, opened by clicking its row |
 | `experience.html` | One `<li>` per role: dates, title, place, bullets |
 | `skills.html` | Four rows — change the labels on the left to whatever fits you |
 | `cv.html` | The whole CV in text: Education, Experience, Projects, Skills, Awards |
 
-Your contact details and your degree live only on the home page, as rows in
-that same list. The Résumé row offers both: **Read the CV** goes to `cv.html`,
-**PDF ↓** downloads `assets/resume.pdf`. If your education ever needs more than one line — a second
+Your contact details live only on the home page, under your name: four rows
+in `.contact` — **Champaign, Illinois** (plain text, no link), **Email**,
+**View résumé** (goes to `cv.html`, the CV as a web page) and **Download
+PDF** (goes to `assets/resume.pdf`).
+
+Each row is its own little two-column grid — a fixed `1.125rem` icon track,
+then the text — so the icons line up on a shared centre and every label
+starts on the same x without the rows knowing about each other. To add a row,
+copy an `<li>`, swap the inline `<svg>` and the label; nothing else needs
+touching. Keep `aria-hidden="true"` on the icons: they repeat what the label
+already says, and a screen reader should hear it once.
+
+One thing to leave alone: `justify-self: start` on the label. Grid items fill
+their track by default, and the `.ul` underline is a background sized to the
+box — without it, each link drew its rule clear across the column.
+
+The line above the links, `.avail`, is the one thing in the intro with a shelf
+life — it says which internship you are after. Delete the whole `<p>` when it
+stops being true.
+
+If your education ever needs more than one line — a second
 degree, awards, coursework — copy `skills.html` to `education.html`, give it
 the Experience markup, and add it back to the nav.
 
-The footer is just the colophon.
+The footer is just the colophon, under a single rule — the `border-top` on
+`footer` itself. Don't give `.fine` one as well; it used to have one, and two
+hairlines a couple of centimetres apart read as a mistake.
 
 Clicking a project row opens its own page. Each project page has a back link,
 a facts table, a picture, and three short sections to fill in: **What it does**,
@@ -155,7 +175,7 @@ a circle on its own, since the height follows from `aspect-ratio: 1`.
 ## Your résumé
 
 Save it as `assets/resume.pdf`. Two links already point there — one in the
-intro, one in the footer.
+intro, one at the top of `cv.html`.
 
 ## Colours and type
 
@@ -168,12 +188,48 @@ That script sets the scheme before the page paints, which is why there's no
 white flash for someone who last chose dark. The toggle's two labels are both
 in the HTML with CSS hiding one, so the wrong word can't flash either.
 
-The two accents each have a job, in both schemes:
+### The type scale
 
-- **`--clay`** owns the left-hand label column (Based / Email / dates / skill
+Everything is a `clamp()`, so there are no breakpoints to maintain — each size
+reads its own floor and ceiling off the viewport:
+
+| | phone | wide |
+|---|---|---|
+| body (`body`) | 18px | 20px, at 1.6 line height |
+| your name (`.intro h1`) | 40px | 64px |
+| section headings (`h2`) | 25px | 30px |
+| page titles (`.page-title`) | 30px | 46px |
+| subheads inside the CV and project pages | 22px | 26px |
+| labels, dates, tags (`--mono`) | 13px | 13px, fixed |
+
+Two of these are tied to things that are easy to forget. The name stops at
+64px rather than climbing with the viewport because `--wrap` caps the page at
+`64rem`: past about 1024px the column stops widening, so a size that kept
+growing would break "Alex Zhong" over two lines on a wide screen but not on a
+laptop. And the CV's own headings sit *below* the 30–36px section size on
+purpose — a CV is a dense document, and its headings are internal structure,
+not page titles. If you raise the body size, raise those two with it, or the
+step from text to heading disappears.
+
+There is one accent, the copper, in both schemes:
+
+- **`--clay`** owns the left-hand label column (dates, skill and project-fact
   labels), the rule under every heading, the `–` list markers, the project
-  years and tags.
-- **`--accent`** owns anything you can act on: links, hover, focus.
+  years and tags, and the availability line on the home page.
+- **`--accent`** owns anything you can act on — hover and keyboard focus —
+  and it is now `var(--clay)`. It used to be a pale blue, a third colour on a
+  page that needed two.
+
+So what tells a link from a clay label is not colour. A link at rest is
+ordinary ink text with `.ul` on it, which draws a real underline at a third
+of the text's own strength — `text-decoration-color: color-mix(in srgb,
+currentColor 32%, transparent)`, so it follows the text wherever that goes.
+Hovering takes the text and the rule together to the copper: the link gets
+*stronger*, where the old treatment wiped its underline away instead.
+
+Keyboard focus is 2px of copper held 3px off the text. Don't drop the
+`outline-offset`; without it the ring sits on the words and reads as part of
+them.
 
 Light uses a darker clay (`#8B4A24`) than dark mode does. That isn't a whim —
 in light mode the labels can land on one of the background folds, and the

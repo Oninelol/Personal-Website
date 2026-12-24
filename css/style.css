@@ -17,9 +17,12 @@
   --ink-40:     #16181C66;
   --ink-12:     #16181C1f;
 
-  --accent:     #2F5EA3;   /* blue — interactive */
-  --accent-soft:#2F5EA30f;
   --clay:       #8B4A24;   /* terracotta; dark enough to sit on a fold */
+  /* interactive — hover and focus. It was a pale blue, a third colour on a
+     page that only needed two; now it is the copper. A link at rest is ink
+     with a muted rule under it, so it is still not the same as a clay label. */
+  --accent:     var(--clay);
+  --accent-soft:#9A573010;
   --clay-soft:  #9A573014;
   --clay-rule:  #9A573040;
 
@@ -32,7 +35,8 @@
 
   --wrap:   64rem;
   --gutter: clamp(1.25rem, 5vw, 3rem);
-  --stack:  clamp(3.25rem, 8vh, 5.5rem);
+  /* the gap between major sections: 64px to 80px */
+  --stack:  clamp(4rem, 7vh, 5rem);
 
   --ease: cubic-bezier(.22, 1, .36, 1);
 }
@@ -47,9 +51,9 @@
   --ink-40:     #E8EDF470;
   --ink-12:     #E8EDF422;
 
-  --accent:     #85B6EC;
-  --accent-soft:#85B6EC14;
   --clay:       #E0996E;
+  --accent:     var(--clay);
+  --accent-soft:#E0996E12;
   --clay-soft:  #E0996E16;
   --clay-rule:  #E0996E47;
 
@@ -181,8 +185,9 @@ body {
      font-weight, so pinning it would flatten every <strong> on the page. */
   font-family: var(--display);
   font-variation-settings: "opsz" 14, "SOFT" 50, "WONK" 0;
-  font-size: clamp(1.0625rem, 1rem + .25vw, 1.125rem);
-  line-height: 1.62;
+  /* 18px on a phone, 20px once there is room */
+  font-size: clamp(1.125rem, 1.05rem + .35vw, 1.25rem);
+  line-height: 1.6;
   letter-spacing: -.003em;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
@@ -200,7 +205,9 @@ code {
 }
 
 ::selection { background: var(--accent); color: var(--paper); }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* keyboard focus: 2px of copper held off the text, so it reads as a ring
+   round the thing you are on and never as part of the words */
+:focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; }
 
 .skip {
   position: absolute; left: 1rem; top: -4rem; z-index: 100;
@@ -257,20 +264,30 @@ h1, h2, h3 { font-weight: 400; }
 h2 {
   font-family: var(--display);
   font-variation-settings: "opsz" 48, "wght" 500, "SOFT" 60, "WONK" 0;
-  font-size: clamp(1.375rem, 1.1rem + 1.1vw, 1.75rem);
-  letter-spacing: -.012em;
+  /* section headings: 25px to 30px, so they structure the page without
+     competing with the 64px name */
+  font-size: clamp(1.5625rem, 1.3rem + .9vw, 1.875rem);
+  line-height: 1.15;
+  letter-spacing: -.016em;
   padding-bottom: .6rem;
   margin-bottom: .35rem;
   border-bottom: 1px solid var(--clay-rule);
 }
 
+/* A real underline rather than a background gradient: text-decoration-color
+   can be a muted mix of the text's own colour and it transitions, which a
+   background-image cannot, and it skips descenders so the é in "résumé"
+   stays legible. At rest the rule is the text at a third strength; hovering
+   takes both to the copper, so the link gets stronger rather than losing its
+   underline the way the old wipe did. */
 .ul {
-  background-image: linear-gradient(var(--accent), var(--accent));
-  background-size: 100% 1px; background-repeat: no-repeat; background-position: 0 100%;
-  padding-bottom: 1px;
-  transition: background-size .4s var(--ease), color .3s;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .19em;
+  text-decoration-color: color-mix(in srgb, currentColor 32%, transparent);
+  transition: color .3s var(--ease), text-decoration-color .3s var(--ease);
 }
-.ul:hover { background-size: 0 1px; background-position: 100% 100%; color: var(--accent); }
+.ul:hover { color: var(--accent); text-decoration-color: currentColor; }
 
 /* ── Top bar ─────────────────────────────────────────────────────────────── */
 .topbar {
@@ -352,17 +369,24 @@ h2 {
    Left: who you are and how to reach you. Right: the longer read. */
 .intro {
   padding-top: clamp(2.5rem, 7vh, 4.5rem);
-  padding-bottom: var(--stack);
+  /* 80-120px. main still grows to push the footer down on a tall screen,
+     which costs no scrolling; this is the page's own breathing room. */
+  padding-bottom: clamp(5rem, 9vh, 7.5rem);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(2rem, 5vw, 4.5rem);
+  /* the introduction takes a little over a third; the reading column the
+     rest. minmax(0,…) on both so a long word can never push the grid wider
+     than its track and start the page scrolling sideways. */
+  grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
+  gap: clamp(2.5rem, 6vw, 6rem);   /* 72–96px once there is room for it */
   align-items: start;
 }
 
 /* the circular frame — drop an <img> inside .avatar-slot and it fills it */
-.avatar { margin: 0 0 1.4rem; }
+/* 20px here, but the gap you see is 29px: Fraunces leaves 9px of its own
+   above the cap at this size. The two read as one introduction. */
+.avatar { margin: 0 0 1.25rem; }
 .avatar-slot {
-  width: clamp(104px, 11vw, 140px);
+  width: clamp(108px, 9vw, 136px);
   aspect-ratio: 1;
   border-radius: 50%;
   overflow: hidden;
@@ -383,34 +407,102 @@ h2 {
 .intro h1 {
   font-family: var(--display);
   font-variation-settings: "opsz" 96, "wght" 450, "SOFT" 70, "WONK" 1;
-  font-size: clamp(2.25rem, 1.5rem + 3.1vw, 3.75rem);
+  /* 40px on a phone up to 64px, which is where it stops: --wrap caps the
+     page at 64rem, so past ~1024px the column stops widening while a vw-based
+     size would keep growing, and the name would break in two on wide screens
+     but not on a laptop. 64px fits "Alex Zhong" on one line in the column at
+     every width; text-wrap: balance below is the soft landing if a fallback
+     face runs wider. */
+  font-size: clamp(2.5rem, 1.6rem + 4.1vw, 4rem);
   line-height: 1.02; letter-spacing: -.03em;
+  /* the column is only a third of the page, so let it break between the
+     names rather than overflow it */
+  text-wrap: balance;
 }
 
 .lede {
-  margin-top: .9rem; max-width: 40ch;
+  margin-top: 1rem; max-width: 34ch;
   font-size: clamp(1.0625rem, 1rem + .3vw, 1.1875rem);
   line-height: 1.5; color: var(--ink-60); text-wrap: pretty;
 }
 
-.vitals { margin-top: 1.9rem; display: grid; }
-.vitals div {
-  display: grid; grid-template-columns: 6.5rem minmax(0, 1fr);
-  gap: clamp(.75rem, 2vw, 1.5rem);
-  padding: .65rem 0; border-bottom: 1px solid var(--ink-12);
+/* availability sits on its own line and a step quieter than the lede: it is
+   the one thing here that will stop being true. */
+/* .lede and .avail are one group: who you are and what you are after. */
+.avail {
+  margin-top: .6rem;
+  font: 400 .8125rem/1.6 var(--mono);
+  color: var(--clay);
 }
-.vitals div:first-child { border-top: 1px solid var(--ink-12); }
-.vitals dt { font: 400 .8125rem/1.8 var(--mono); color: var(--clay); }
-.vitals dd { font-size: .9375rem; }
 
-.intro-about { padding-top: .35rem; }
-.intro-about p { max-width: 52ch; text-wrap: pretty; }
-.intro-about p + p { margin-top: 1.1rem; }
-.intro-about h2 { margin-bottom: 1.3rem; }
+/* Contact. One item per row, each a two-column grid of its own: a fixed icon
+   track and the text. Because every row uses the same track width the icons
+   share a centre line and every label starts on the same x, with no wrapper
+   grid and no row needing to know about the others. 28px above it, so it
+   reads as part of the introduction rather than as a block of its own. No
+   separators: the rows are the structure now. */
+.contact {
+  margin-top: 1.75rem;
+  display: grid;
+  gap: .75rem;                       /* 12px between rows */
+  font-size: .9375rem;
+}
+.contact li {
+  display: grid;
+  grid-template-columns: 1.125rem minmax(0, 1fr);
+  column-gap: .6875rem;              /* 11px, icon to text */
+  align-items: center;               /* each icon centred on its own label */
+}
+.contact .ci {
+  width: 17px; height: 17px;
+  justify-self: center;
+  color: var(--ink-40);
+  fill: none; stroke: currentColor;
+  stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+}
+/* justify-self matters here: a grid item fills its track by default, so a
+   stretched link would carry its focus ring clear across the column. Starting
+   the box at the text keeps the ring on the words. nowrap because every label
+   is short and none of them reads well broken over two lines. */
+.contact li > :last-child { justify-self: start; white-space: nowrap; }
+.contact span { color: var(--ink-60); }
+
+/* No padding and no spacer: both columns start on the grid's own top line,
+   which puts "About" level with the top of the portrait. The 6px by which
+   the cap sits lower is the heading's own leading, and it is what makes the
+   two look aligned against a circle rather than measuring aligned. */
+.intro-about { padding-top: 0; }
+/* .875em, not a size of its own: the About copy stays a fixed step under
+   whatever the body is doing at this width. Direct children only, so the
+   quieter lines inside the Education entry keep their own sizes. */
+.intro-about > p {
+  font-size: .875em; line-height: 1.68;
+  max-width: 60ch; text-wrap: pretty;
+}
+.intro-about > p + p { margin-top: 1.1rem; }
+/* the university sits under a 30px heading, so it steps back from the 21px
+   it takes on the CV and the experience page */
+.intro-about .r-body h3 { font-size: 1.1875rem; }
+/* ~22px under a heading against ~56px above the next one: each heading is
+   visibly tied to the text below it, not to the section it follows. */
+.intro-about h2 { margin-bottom: 1.35rem; }
+
+/* Education sits under the About text, in the same shape the CV and the
+   experience page use — stacked rather than side by side, because half a
+   page is too narrow for the 10.5rem date column, and with no bottom rule
+   since it is a list of one and there is nothing below it to divide. */
+.edu-head { margin-top: clamp(2.75rem, 5vh, 3.5rem); }
+/* .intro-about is needed in front: .roles > li carries the same specificity
+   and sits further down the file, so it would otherwise win. */
+.intro-about .edu-roles > li {
+  grid-template-columns: 1fr; gap: .35rem;
+  /* no padding of its own: the heading's margin sets the gap above, and
+     there is nothing below to divide. */
+  padding: 0; border-bottom: 0;
+}
 
 @media (max-width: 860px) {
-  .intro { grid-template-columns: 1fr; gap: clamp(1.75rem, 5vh, 2.75rem); }
-  .intro-about { padding-top: 0; }
+  .intro { grid-template-columns: 1fr; gap: clamp(2rem, 5vh, 3rem); }
 }
 @media (max-width: 640px) {
   .vitals div { grid-template-columns: 1fr; gap: .2rem; }
@@ -451,7 +543,7 @@ footer { flex-shrink: 0; }
 .p-name {
   font-family: var(--display);
   font-variation-settings: "opsz" 36, "wght" 500, "SOFT" 55, "WONK" 0;
-  font-size: 1.1875rem; letter-spacing: -.01em;
+  font-size: 1.3125rem; letter-spacing: -.01em;
 }
 .projects a:hover .p-name { color: var(--accent); }
 .p-year { font: 400 .8125rem/1 var(--mono); color: var(--clay); margin-left: auto; }
@@ -477,11 +569,14 @@ footer { flex-shrink: 0; }
 .cv-top {
   max-width: 54ch;
   margin-bottom: clamp(2rem, 5vh, 3rem);
-  font-size: .9375rem; color: var(--ink-60); text-wrap: pretty;
+  font-size: 1.0625rem; color: var(--ink-60); text-wrap: pretty;
 }
 
 .cv h2 {
-  font-size: clamp(1.125rem, 1rem + .55vw, 1.375rem);
+  /* deliberately below the 30-36px of a section heading elsewhere: a CV is a
+     dense document and this is its internal structure, not a page's title.
+     Raised with the body, so the step from text to heading still reads. */
+  font-size: clamp(1.375rem, 1.2rem + .7vw, 1.625rem);
   padding-bottom: .5rem;
   margin-bottom: .1rem;
   border-bottom: 1px solid var(--clay-rule);
@@ -545,7 +640,8 @@ footer { flex-shrink: 0; }
 
 .detail-prose { margin-top: clamp(2.25rem, 6vh, 3.5rem); }
 .detail-prose h2 {
-  font-size: clamp(1.1875rem, 1.05rem + .6vw, 1.4375rem);
+  /* same reasoning as .cv h2: a subhead inside an article, not a section */
+  font-size: clamp(1.375rem, 1.2rem + .7vw, 1.625rem);
   padding-bottom: .5rem; margin-bottom: .9rem;
 }
 .detail-prose h2:not(:first-child) { margin-top: clamp(2rem, 5vh, 3rem); }
@@ -565,13 +661,13 @@ footer { flex-shrink: 0; }
 .r-body h3 {
   font-family: var(--display);
   font-variation-settings: "opsz" 30, "wght" 500, "SOFT" 55, "WONK" 0;
-  font-size: 1.125rem; letter-spacing: -.008em;
+  font-size: 1.3125rem; letter-spacing: -.008em;
 }
 .r-where { color: var(--ink-60); font-size: .9375rem; margin-top: .1rem; }
 .r-body ul { margin-top: .6rem; display: grid; gap: .35rem; }
 .r-body ul li {
   position: relative; padding-left: 1.1rem;
-  font-size: .9375rem; max-width: 60ch; text-wrap: pretty;
+  font-size: 1.125rem; max-width: 60ch; text-wrap: pretty;
 }
 .r-body ul li::before {
   content: "–"; position: absolute; left: 0; color: var(--clay);
@@ -588,7 +684,7 @@ footer { flex-shrink: 0; }
   padding: .85rem 0; border-bottom: 1px solid var(--ink-12);
 }
 .skills dt { font: 400 .8125rem/1.8 var(--mono); color: var(--clay); }
-.skills dd { font-size: .9375rem; }
+.skills dd { font-size: 1.125rem; }
 @media (max-width: 640px) {
   .skills div { grid-template-columns: 1fr; gap: .2rem; }
 }
@@ -599,8 +695,10 @@ footer {
   /* translucent, so the stars behind it keep going rather than stopping dead
      at the seam; the black deepens the panel without hiding them */
   background: rgba(22, 24, 28, .045);
+  /* the one separator between the page and the footer. The colophon used to
+     carry a second rule of its own a couple of centimetres below this one. */
   border-top: 1px solid var(--ink-12);
-  padding: clamp(2rem, 4.5vh, 2.75rem) 0 clamp(1.75rem, 4vh, 2.5rem);
+  padding: clamp(1.5rem, 3vh, 2rem) 0 clamp(1.5rem, 3vh, 2rem);
 }
 :root[data-theme="dark"] footer {
   background:
@@ -615,9 +713,9 @@ footer {
 }
 
 .fine {
-  /* the only thing in the footer, so nothing above it to be separated from */
+  /* the only thing in the footer, and the footer's own border-top above it is
+     the separator — so no rule and no padding of its own */
   margin-top: 0;
-  padding-top: 1.1rem; border-top: 1px solid var(--clay-rule);
   font: 400 .75rem/1.6 var(--mono); color: var(--ink-60);
 }
 
