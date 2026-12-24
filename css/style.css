@@ -659,6 +659,11 @@ footer { flex-shrink: 0; }
 }
 .back a:hover { color: var(--accent); }
 
+/* On the 404 the back link sits *after* the text rather than above it, so the
+   margin has to go on the other side. .back alone carries only margin-bottom,
+   which is what the breadcrumb at the top of a project page wants. */
+.back-after { margin-top: clamp(1.75rem, 4vh, 2.5rem); margin-bottom: 0; }
+
 .detail-lede {
   max-width: 54ch; margin-top: -.4rem;
   font-size: clamp(1.0625rem, 1rem + .35vw, 1.1875rem);

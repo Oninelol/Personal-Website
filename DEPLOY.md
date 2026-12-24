@@ -1,6 +1,94 @@
 # Putting this on the internet
 
-No coding, no terminal, no git. Pick one route.
+**Currently chosen route: Cloudflare Pages.** See below. The Netlify and
+GitHub Pages routes further down still work and are kept as alternatives.
+
+---
+
+## Route C — Cloudflare Pages (chosen; free, auto-deploys from GitHub)
+
+The repository is already on GitHub at
+**https://github.com/Oninelol/Personal-Website**, production branch **main**.
+Cloudflare Pages watches that branch and rebuilds whenever you push.
+
+### Build settings
+
+This site has **no build system** — no `package.json`, no bundler, no
+generator. It is hand-written HTML, CSS and one JavaScript file. So the
+build settings are deliberately empty, and that is correct, not an oversight:
+
+| Setting | Value |
+| --- | --- |
+| Framework preset | **None** |
+| Build command | **(leave completely empty)** |
+| Build output directory | **/** |
+| Root directory | **/** (leave default) |
+| Production branch | **main** |
+| Environment variables | none |
+
+If Cloudflare asks for a Node version or install command, leave both unset.
+Giving it a build command would make the deploy fail, since there is nothing
+to run.
+
+### Project name
+
+The project name decides the free address. **`alexzz`** gives
+`https://alexzz.pages.dev`. Project names are globally unique across all
+Cloudflare accounts, so the name is only confirmed free at the moment you
+create it.
+
+### How future pushes update the site
+
+1. Edit files on your Mac.
+2. Commit and push to `main` (GitHub Desktop: *Commit to main*, then *Push origin*).
+3. Cloudflare sees the push and deploys. Live in roughly 30 seconds, since
+   there is no build step to run.
+
+Pushes to any **other** branch, and pull requests, get their own preview URL
+instead of touching the live site. That is a free way to look at a change
+before it goes public.
+
+### Analytics — do not paste the script in by hand
+
+Turn it on in the dashboard: **Workers & Pages → the project → Metrics →
+enable Web Analytics**. Cloudflare injects the measuring snippet itself on the
+next deployment, so **after enabling it you must redeploy** — *Deployments →
+Retry deployment*, or push any commit — before numbers start arriving.
+
+Pasting the beacon `<script>` into the HTML as well is the one real mistake
+available here: the page would then report every visit twice, and the counts
+would quietly be double. There is deliberately **no** analytics tag anywhere in
+this repository. Keep it that way.
+
+### Two behaviours worth knowing
+
+- **Cloudflare rewrites `.html` out of the address bar.** A request for
+  `/projects.html` is redirected to `/projects`. Every internal link in this
+  site is written as `projects.html`, so each click costs one extra redirect.
+  Nothing breaks, and old links keep working. The links are left with their
+  `.html` on purpose: strip it and the pages stop opening correctly when you
+  double-click a file on your own Mac, which is worse than a redirect nobody
+  can perceive.
+- **`404.html` is picked up automatically.** A wrong address shows the site’s
+  own styled page rather than a generic Cloudflare one.
+
+### Everything in the folder gets published
+
+The output directory is the repository root, so `EDIT-ME.md` and this file are
+readable at `alexzz.pages.dev/EDIT-ME.md` and `/DEPLOY.md`. They are already
+public in the GitHub repository, so this exposes nothing new — but if you would
+rather they were not served, say so and they can be excluded.
+
+These files are published and unused by any page: `assets/circuit-left.svg`,
+`assets/circuit-right.svg`, `assets/circuit-chip.svg`,
+`scripts/generate_circuits.py`, `assets/README.txt`. About 21 KB in total.
+Harmless, and kept in case the circuit design is ever revived.
+
+---
+
+## The other two routes
+
+No coding, no terminal, no git.
 
 ---
 
