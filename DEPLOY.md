@@ -21,7 +21,7 @@ build settings are deliberately empty, and that is correct, not an oversight:
 | --- | --- |
 | Framework preset | **None** |
 | Build command | **(leave completely empty)** |
-| Build output directory | **/** |
+| Build output directory | **public** |
 | Root directory | **/** (leave default) |
 | Production branch | **main** |
 | Environment variables | none |
@@ -72,30 +72,31 @@ this repository. Keep it that way.
 - **`404.html` is picked up automatically.** A wrong address shows the site’s
   own styled page rather than a generic Cloudflare one.
 
-### Everything in the folder gets published
+### What is served, and what is not
 
-The output directory is the repository root, so `EDIT-ME.md` and this file
-would be readable at `alexzz.pages.dev/EDIT-ME.md` and `/DEPLOY.md`.
+The build output directory is **`public`**, not the repository root. Only what
+is inside `public/` reaches the internet:
 
-**This is a real change in exposure, not a formality.** The GitHub repository
-is *private* — a signed-out request to it returns 404 — so these notes are not
-public today. Deploying the repository root would make them public for the
-first time. `EDIT-ME.md` in particular lists every placeholder still on the
-site and what was left unwritten; a recruiter who found it would read it as a
-list of what is unfinished.
+```
+personal_website/
+├─ public/          ← served at alexzz.pages.dev
+│  ├─ *.html
+│  ├─ css/  js/  assets/
+└─ DEPLOY.md       ← never served
+   EDIT-ME.md      ← never served
+   scripts/        ← never served
+```
 
-`_redirects` cannot fix this: Cloudflare supports only 301/302/303/307/308
-there, and marks rewrites with other status codes as unsupported, so a `404`
-rule is silently ignored. Two things do work:
+This is why the output directory matters more than it looks: anything you drop
+in the repository root later — notes, drafts, a scratch file — is automatically
+not published. You do not have to remember to exclude it. Previously the root
+*was* the output directory, which would have put `EDIT-ME.md` and its list of
+unfinished placeholders on the public web.
 
-- **A 301.** A `_redirects` file containing `/EDIT-ME.md /  301` sends anyone
-  who asks for it to the home page. One small file, nothing else moves.
-- **Move the site into a subfolder.** Put the HTML, `css/`, `js/` and
-  `assets/` into `public/`, and set the build output directory to `public`
-  instead of `/`. The notes then sit outside what is served at all, which is
-  the structurally correct answer rather than a patch over it.
-
-Neither is done yet — this is a decision, not an oversight.
+One leftover: `public/assets/README.txt` is a one-line author note that still
+sits inside the served tree, because it describes that folder. It says only
+where to put the portrait and the PDF. Delete it if you would rather it were
+not there.
 
 These files are published and unused by any page: `assets/circuit-left.svg`,
 `assets/circuit-right.svg`, `assets/circuit-chip.svg`,
@@ -115,9 +116,11 @@ No coding, no terminal, no git.
 You drag the folder onto a web page and it's live.
 
 1. Open **https://app.netlify.com/drop** in your browser.
-2. Open Finder and find the folder **`personal_website`** (it's in your home
-   folder, `/Users/alexzhong/personal_website`).
-3. Drag the **whole folder** onto the dashed drop zone on that page.
+2. Open Finder and find the **`public`** folder inside `personal_website`
+   (the full path is `/Users/alexzhong/personal_website/public`). It is the
+   `public` folder you want, not the one above it — that one holds notes that
+   are not part of the website.
+3. Drag the **whole `public` folder** onto the dashed drop zone on that page.
    Drag the folder itself — not the files inside it, and not a zip. Every page
    has to go up together, or the links will lead nowhere.
 4. Wait about 20 seconds. Netlify gives you a live URL like
@@ -159,8 +162,11 @@ Slightly more setup, but nothing expires and you get version history.
      then `.github.io`. The name is what makes this work.
    - Local path: pick where it goes; it creates a new folder.
    - Click **Create Repository**.
-4. In Finder, copy every `.html` file, the `css` folder, the `js` folder
-   and the `assets` folder into that new repository folder.
+4. In Finder, copy the **contents of `public/`** — every `.html` file plus
+   the `css`, `js` and `assets` folders — into that new repository folder.
+   GitHub Pages can only publish from the repository root or a folder named
+   `docs`, so unlike Cloudflare it cannot be pointed at `public/` as it
+   stands. Copying the contents up a level is the way around that.
 5. Back in GitHub Desktop you'll see the files listed. Type anything in the
    **Summary** box, click **Commit to main**, then **Publish repository**.
    Untick **Keep this code private**.

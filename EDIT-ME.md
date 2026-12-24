@@ -1,5 +1,10 @@
 # What to change, and where
 
+> **Where the files live.** Every path in this document — `index.html`,
+> `css/style.css`, `assets/resume.pdf` and the rest — is relative to the
+> **`public/`** folder. That folder is the website; the repository root holds
+> only these notes and `scripts/`, and is never published. See DEPLOY.md.
+
 Everything you'd normally edit is in **`index.html`**. Open it in any text
 editor (TextEdit works; VS Code is nicer), change the words between the tags,
 leave the tags alone, save, refresh.
