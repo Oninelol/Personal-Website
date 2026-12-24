@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<title>Project Name — Alex Zhong</title>
-<meta name="description" content="Project Name — a project by Alex Zhong.">
+<title>RV32IM Pipelined Processor — Alex Zhong</title>
+<meta name="description" content="RV32IM Pipelined Processor. A five-stage in-order RISC-V core with forwarding, load-use stalls and branch flushing.">
 
-<meta property="og:title" content="Project Name — Alex Zhong">
-<meta property="og:description" content="Project Name — a project by Alex Zhong.">
+<meta property="og:title" content="RV32IM Pipelined Processor — Alex Zhong">
+<meta property="og:description" content="RV32IM Pipelined Processor. A five-stage in-order RISC-V core with forwarding, load-use stalls and branch flushing.">
 <meta property="og:type" content="website">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230B1017'/%3E%3Ctext x='50' y='72' font-family='Georgia,serif' font-size='68' fill='%23E8EDF4' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="css/style.css?v=43">
+<link rel="stylesheet" href="css/style.css?v=54">
 <script>
 (function () {
   document.documentElement.classList.add("js");
@@ -58,34 +58,48 @@
   <article class="page">
     <p class="back"><a href="projects.html"><span aria-hidden="true">←</span> All projects</a></p>
 
-    <h1 class="page-title">Project Name</h1>
+    <h1 class="page-title">RV32IM Pipelined Processor</h1>
 
-    <p class="detail-lede">One or two sentences saying what this is and why you
-    made it. Written for someone who has never seen it before.</p>
+    <p class="detail-lede">A five-stage in-order RISC-V processor implementing RV32IM, with the hazard handling that makes a pipeline actually correct: forwarding, load-use stalls and branch flushing.</p>
 
     <dl class="detail-facts">
-      <div><dt>Year</dt><dd>2025</dd></div>
-      <div><dt>Role</dt><dd>Solo, or your part if it was a team</dd></div>
-      <div><dt>Built with</dt><dd>React, TypeScript</dd></div>
-      <div><dt>Code</dt><dd>Repository or write-up link</dd></div>
+      <div><dt>Year</dt><dd>2026</dd></div>
+      <div><dt>Role</dt><dd>Solo</dd></div>
+      <div><dt>Built with</dt><dd>SystemVerilog, Verilator, Xilinx Vivado</dd></div>
+      <div><dt>Code</dt><dd>Repository link — add when it’s public</dd></div>
     </dl>
 
     <figure class="shot">
       <div class="shot-slot"><span>screenshot</span></div>
-      <figcaption>What the picture shows. A screenshot of it running beats a logo.</figcaption>
+      <figcaption>Placeholder — a waveform or a pipeline diagram reads better than a block diagram alone.</figcaption>
     </figure>
 
     <div class="detail-prose">
       <h2>What it does</h2>
-      <p>The problem it solves, and who it is for. A short paragraph.</p>
+      <p>The core runs the RV32IM instruction set through the classic five stages
+      — fetch, decode, execute, memory, writeback — with separate instruction and
+      data memories. It passes 48 selected RV32UI and RV32UM ISA tests.</p>
+
+      <p>On five workloads in Verilator simulation, with ideal single-cycle
+      memories, it measures 2.43 CoreMark/MHz at 0.77–0.92 instructions per
+      cycle.</p>
 
       <h2>How it works</h2>
-      <p>The interesting part of the build — the decision you had to think
-      about, not a list of every file. One or two paragraphs.</p>
+      <p>Most of the work is in the hazards rather than the datapath. Results are
+      forwarded from EX/MEM and MEM/WB with a priority between them, so the newer
+      value always wins; the register file bypasses a write straight back to a
+      read in the same cycle. A load followed immediately by a use of its result
+      is the one case forwarding cannot fix, so that stalls. Taken branches and
+      jumps flush the instructions already fetched behind them.</p>
 
-      <h2>What I'd change</h2>
-      <p>What you would do differently, or what is still unfinished. This is
-      the section people trust most, so keep it honest.</p>
+      <p>Correctness came from self-checking testbenches at both the module and
+      the processor level, aimed at the cases that are easy to get subtly wrong:
+      arithmetic corner cases, forwarding priority, load-use hazards and sign
+      extension.</p>
+
+      <h2>What I’d change</h2>
+      <p>Placeholder — what you’d do differently, or what is still unfinished.
+      This is the section people trust most, so it is worth writing yourself.</p>
     </div>
   </article>
 </main>

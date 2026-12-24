@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="css/style.css?v=43">
+<link rel="stylesheet" href="css/style.css?v=54">
 <script>
 (function () {
   document.documentElement.classList.add("js");
@@ -66,12 +66,13 @@
     <h2>Education</h2>
     <ul class="roles">
       <li>
-        <span class="r-when">May 2025 — Fall 2028</span>
+        <span class="r-when">May 2025 — Dec 2028</span>
         <div class="r-body">
           <h3>University of Illinois Urbana-Champaign</h3>
-          <p class="r-where">BS Computer Engineering</p>
+          <p class="r-where">BS Computer Engineering, minor in Statistics · 3.94/4.00</p>
           <ul>
-            <li>Relevant coursework, a thesis title, or a society you ran.</li>
+            <li>Coursework: Digital Systems Laboratory, Data Structures and Algorithms,
+            Analog Signal Processing, Computer Systems Programming.</li>
           </ul>
         </div>
       </li>
@@ -80,23 +81,28 @@
     <h2>Experience</h2>
     <ul class="roles">
       <li>
-        <span class="r-when">Jun — Aug 2026</span>
+        <span class="r-when">Aug 2026 — Present</span>
         <div class="r-body">
-          <h3>Software Engineering Intern, Company Name</h3>
-          <p class="r-where">City, Country</p>
+          <h3>Electrical Team Member, Illini Solar Car</h3>
+          <p class="r-where">Champaign, Illinois</p>
           <ul>
-            <li>What you worked on, and what it did once it shipped.</li>
-            <li>A second thing, if there is one worth saying.</li>
+            <li>Defined pin assignments and drew KiCad schematics for the steering-wheel and
+            screw-lug interfaces on a hardware-in-the-loop PCB.</li>
+            <li>Wrote the schematic and pinout documentation in the project’s GitHub README
+            so the team could integrate against the HIL hardware.</li>
+            <li>Designed an LED PCB in KiCad and programmed the microcontroller in C to drive it.</li>
           </ul>
         </div>
       </li>
       <li>
-        <span class="r-when">2025 — 2026</span>
+        <span class="r-when">Jan — May 2026</span>
         <div class="r-body">
-          <h3>Teaching Assistant, Course Name</h3>
+          <h3>Student Worker, Dining Services</h3>
           <p class="r-where">University of Illinois Urbana-Champaign</p>
           <ul>
-            <li>Ran weekly labs for around 30 students.</li>
+            <li>Served meals through high-volume dinner shifts at ISR Dining Hall and prepared
+            drinks at DailyByte Cafe.</li>
+            <li>Kept service areas clean and washed dishes, utensils and kitchen equipment.</li>
           </ul>
         </div>
       </li>
@@ -105,22 +111,62 @@
     <h2>Projects</h2>
     <ul class="roles">
       <li>
-        <span class="r-when">2026</span>
+        <span class="r-when">Sep — Dec 2026</span>
         <div class="r-body">
-          <h3>Project Name</h3>
-          <p class="r-where">Python, Flask</p>
+          <h3><a class="ul" href="project-1.html">HUMAN CREED: FPGA 3D Game Engine</a></h3>
+          <p class="r-where">SystemVerilog, C, Xilinx Vivado, Vitis</p>
           <ul>
-            <li>What it does, and the part worth mentioning.</li>
+            <li>Designed a GPU-like graphics pipeline in SystemVerilog — a geometry front end
+            and a rasteriser — to run a 3D game on a Spartan-7 FPGA.</li>
+            <li>Integrated it with MicroBlaze, DDR3 and 640×480 HDMI output over an AXI-based
+            system, using double-buffered framebuffers and BRAM strip buffers.</li>
+            <li>Co-designed the third-person gameplay in C: movement, combat and weapon
+            animations.</li>
           </ul>
         </div>
       </li>
       <li>
-        <span class="r-when">2025</span>
+        <span class="r-when">Jun — Sep 2026</span>
         <div class="r-body">
-          <h3>Project Name</h3>
-          <p class="r-where">React, TypeScript</p>
+          <h3><a class="ul" href="project-2.html">5-Stage Pipelined RV32IM Processor</a></h3>
+          <p class="r-where">SystemVerilog, Xilinx Vivado, Verilator</p>
           <ul>
-            <li>What it does, and the part worth mentioning.</li>
+            <li>Built a five-stage in-order RISC-V core with separate instruction and data
+            memories.</li>
+            <li>Implemented prioritised EX/MEM and MEM/WB forwarding, register-file writeback
+            bypassing, load-use stalls, and flushing for taken branches and jumps.</li>
+            <li>Measured 2.43 CoreMark/MHz and 0.77–0.92 IPC across five workloads in Verilator;
+            passed 48 selected RV32UI/RV32UM ISA tests.</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <span class="r-when">Jan — May 2026</span>
+        <div class="r-body">
+          <h3><a class="ul" href="project-3.html">LC-3 Cycle-Level Simulator</a></h3>
+          <p class="r-where">C++, WebAssembly, Emscripten</p>
+          <ul>
+            <li>Modelled LC-3 instruction execution through 42 FSM states, one transition per
+            simulation step.</li>
+            <li>Built an interactive datapath view exposing PC, IR, MAR, MDR, registers and
+            condition codes alongside a cycle-by-cycle trace.</li>
+            <li>Compiled the C++ core to WebAssembly and added a drag-and-drop instruction
+            editor with cycle, instruction and halt controls.</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <span class="r-when">Aug — Dec 2025</span>
+        <div class="r-body">
+          <h3><a class="ul" href="project-4.html">Vending Machine FSM Circuit</a></h3>
+          <p class="r-where">Digital logic, Xilinx Vivado, breadboarding</p>
+          <ul>
+            <li>Designed a Moore machine with a 3-bit state register to accept dimes and
+            quarters and control dispensing.</li>
+            <li>Derived next-state and output logic from Karnaugh maps as NAND/NOR gates and
+            simulated it in Vivado.</li>
+            <li>Built it on a breadboard with 74-series D flip-flops and verified every state
+            transition on hardware.</li>
           </ul>
         </div>
       </li>
@@ -128,16 +174,18 @@
 
     <h2>Skills</h2>
     <dl class="skills">
-      <div><dt>Languages</dt><dd>Python, JavaScript, Java, C++, SQL</dd></div>
-      <div><dt>Tools</dt><dd>Git, Docker, Postgres, Linux</dd></div>
-      <div><dt>Coursework</dt><dd>Algorithms, Databases, Operating Systems, Machine Learning</dd></div>
-      <div><dt>Languages spoken</dt><dd>English, Mandarin</dd></div>
+      <div><dt>Languages</dt><dd>SystemVerilog, Verilog, RISC-V assembly, C, C++, Python, LC-3 assembly</dd></div>
+      <div><dt>Tools</dt><dd>Git, Xilinx Vivado, Vitis, Verilator, KiCad, VS Code</dd></div>
+      <div><dt>Hardware &amp; lab</dt><dd>Spartan-7 FPGA, oscilloscope, multimeter, breadboarding</dd></div>
+      <div><dt>Interfaces</dt><dd>UART, SPI, AXI4-Lite</dd></div>
     </dl>
 
+    <!-- Nothing on the résumé for this one yet. Fill it in or delete the whole
+         section — an empty heading looks worse than no heading. -->
     <h2>Awards &amp; activities</h2>
     <ul class="roles">
       <li>
-        <span class="r-when">2026</span>
+        <span class="r-when">Year</span>
         <div class="r-body">
           <h3>Award, scholarship or society</h3>
           <p class="r-where">Who gave it, and what for</p>

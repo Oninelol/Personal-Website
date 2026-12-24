@@ -10,15 +10,16 @@ leave the tags alone, save, refresh.
 |---|---|
 | `index.html` | Home: your photo, name, one-line intro, availability, location and contact links on the left; About then Education on the right |
 | `projects.html` | The list — one `<li>` per project: name, year, one line, tags |
-| `project-1.html` … `-3.html` | One page per project, opened by clicking its row |
+| `project-1.html` … `-4.html` | One page per project, opened by clicking its row |
 | `experience.html` | One `<li>` per role: dates, title, place, bullets |
 | `skills.html` | Four rows — change the labels on the left to whatever fits you |
 | `cv.html` | The whole CV in text: Education, Experience, Projects, Skills, Awards |
 
-Your contact details live only on the home page, under your name: four rows
+Your contact details live only on the home page, under your name: five rows
 in `.contact` — **Champaign, Illinois** (plain text, no link), **Email**,
-**View résumé** (goes to `cv.html`, the CV as a web page) and **Download
-PDF** (goes to `assets/resume.pdf`).
+**LinkedIn**, **View résumé** (goes to `cv.html`, the CV as a web page) and
+**Download PDF** (goes to `assets/resume.pdf`). LinkedIn is the only one that
+leaves the site; it opens in the same tab, like every other link here.
 
 Each row is its own little two-column grid — a fixed `1.125rem` icon track,
 then the text — so the icons line up on a shared centre and every label
@@ -38,6 +39,25 @@ stops being true.
 If your education ever needs more than one line — a second
 degree, awards, coursework — copy `skills.html` to `education.html`, give it
 the Experience markup, and add it back to the nav.
+
+### The About section
+
+About is four groups, in this order: who you are, an **Interests** label with
+four items under it, what you enjoy plus the link out to Projects, and finally
+what you're looking for. Two spacing steps carry the structure and nothing
+else does — `--ab-gap` between groups, `--ab-tight` inside one, both set on
+`.intro-about`. Change those two and every gap in the section moves together.
+
+The last group, `.ab-opps`, is a step smaller and in `--ink-80`: it is the
+part that dates fastest, so it reads last. `--ink-80` exists for exactly this
+— below full ink but above `--ink-60`, which at 15px was quieting the text
+twice over. It measures 11.7:1 in dark and 10.7:1 in light.
+
+The four interests are a two-column grid. Nothing separates them but the
+alignment — no middot, rule or border — which only works because both rows
+share a column start, so keep them on a grid rather than a wrapping flex
+list. Source order is row-major, so the across-then-down reading on a wide
+screen matches reading down the single column below 340px.
 
 The footer is just the colophon, under a single rule — the `border-top` on
 `footer` itself. Don't give `.fine` one as well; it used to have one, and two
@@ -169,8 +189,22 @@ Keep the `<div>` — it's the circle. The image is cropped to fill it with
 `object-fit: cover`, so a square-ish photo works best; anything very wide or
 very tall will be trimmed at the sides.
 
-To change the size, edit `width` on `.avatar-slot` in `css/style.css`. It stays
-a circle on its own, since the height follows from `aspect-ratio: 1`.
+To change the size, edit `width` on `.avatar-slot` in `css/style.css` — in two
+places: the base rule (132–170px, for the two-column layout) and the one inside
+`@media (max-width: 860px)` (120–160px, where the column is the whole page and
+the portrait reads off its width). It stays a circle on its own, since the
+height follows from `aspect-ratio: 1`.
+
+`object-position` on `.avatar-slot img` is set a little above centre so a face
+keeps some room over the hair; nudge it to suit your own photo.
+
+There are two rings: a 1px copper at 50% on `.avatar-slot` itself, hard against
+the photo, and a fainter 25% one 5px outside it drawn by `.avatar::after`. The
+outer one has to hang off the figure, not the slot — the slot clips its children
+to the circle and would cut its own pseudo-element away. That is also why
+`.avatar` carries `width: max-content`: a `<figure>` is a block, so without it
+the ring would measure itself against the whole column. Change the gap with the
+`inset` on `.avatar::after` (`-6px` gives 5px of clearance).
 
 ## Your résumé
 
@@ -204,7 +238,7 @@ reads its own floor and ceiling off the viewport:
 
 Two of these are tied to things that are easy to forget. The name stops at
 64px rather than climbing with the viewport because `--wrap` caps the page at
-`64rem`: past about 1024px the column stops widening, so a size that kept
+`72rem`: past about 1152px the column stops widening, so a size that kept
 growing would break "Alex Zhong" over two lines on a wide screen but not on a
 laptop. And the CV's own headings sit *below* the 30–36px section size on
 purpose — a CV is a dense document, and its headings are internal structure,
@@ -296,11 +330,12 @@ What it does, all of it deliberately under the threshold of notice:
 - **Twinkle.** About one star in ten breathes between 55% and 100% of its own
   brightness over 6–12s, each with a random starting phase. Never a blink, never
   all the way out. The other nine hold steady.
-- **Quiet zone.** The canvas is masked with the same centre-column fade the
-  circuit layer uses, so the stars step back behind the reading column and stay
-  open in the margins. It is a gradient, not a box, so there is no rectangle to
-  notice. Below `64rem` there are no margins left to protect, so the fade lifts
-  to an even hush instead.
+- **Quiet zone.** The canvas is masked with a centre-column fade, so the stars
+  step back behind the reading column and stay open in the margins. It is a
+  gradient, not a box, so there is no rectangle to notice. Its stops sit just
+  outside `--wrap`'s half-width, so widen one and you should widen the other.
+  Below `72rem` there are no margins left to protect, so the fade lifts to an
+  even hush instead.
 
 To make it quieter, lower the `0.55` trail alpha in `skyDraw` or `twinkleShare`
 in the `SKY` block, in that order. Raising `fast` to make the trails more
@@ -311,20 +346,16 @@ first frame after a resume integrates a zero delta, so nothing lurches forward
 to catch up. Density is per megapixel — 190 normally, 120 under 700px — so a
 phone draws proportionally fewer.
 
-### The circuit traces
+### The circuit traces (removed)
 
-The edge tiles have separate seeds and repeat every 920px on a fixed
-backdrop. Pins fan out through 45° doglegs, horizontal and vertical runs,
-and occasional branches to filled pads or open vias. A single four-sided
-chip sits behind the content.
+The page used to carry a fixed layer of circuit artwork — two edge tiles
+repeating down the left and right margins and a chip behind the content — on
+`body::after`. It was removed on 2026-12-24, and `--wrap` went from `64rem` to
+`72rem` with it: the column had been kept narrow to leave the traces room in
+the margins, and that width is now the page's.
 
-To change the layout, edit the seeds in `scripts/generate_circuits.py` and
-run `python3 scripts/generate_circuits.py` from the site directory. It rewrites
-the three `assets/circuit-*.svg` files. The site serves those files directly.
-
-The mask on `body::after` fades the artwork to 12% in light and 8% in dark
-under the content column. The layer is hidden at widths of 64rem or less
-and in print. Keep the center faint to preserve text contrast.
+`assets/circuit-*.svg` and `scripts/generate_circuits.py` are still in the
+repository but nothing references them. Delete both if you are sure.
 
 ### If you change the colours
 
@@ -356,3 +387,46 @@ heading sets its own `opsz`, so none of them inherit the body's.
 The stylesheet is linked as `css/style.css?v=36`. If you redeploy and your
 changes don't appear, bump that number (`?v=37`) in **every** page for both the
 CSS and the `js/main.js` line. That forces browsers to fetch the new file.
+
+
+## What came from the résumé, and what did not
+
+On 24 December 2026 the project, experience, skills and CV pages were filled in
+from `Alex Zhong Resume 27Sp.pdf`. Everything there is taken from that document
+word for word in substance — the numbers (2.43 CoreMark/MHz, 0.77–0.92 IPC, 48
+ISA tests, 42 FSM states, 3.94 GPA) are the résumé’s, not invented.
+
+Three things in it are **still placeholders**, and they are marked as such on
+the page rather than quietly filled with something plausible:
+
+- **Repository links.** Every project page’s `Code` row says “Repository link —
+  add when it’s public”. The résumé links to a GitHub profile, but the URL is
+  not recoverable from the PDF’s text, so nothing was guessed.
+- **“What I’d change”** on each project page. A résumé never says what you
+  regret about a build, and that section is the one readers trust most — it is
+  not worth filling with invention.
+- **Awards & activities** in `cv.html`. The résumé has no such section. There is
+  an HTML comment above it saying to fill it in or delete the heading outright.
+
+Two things on the résumé were deliberately **left off the site**:
+
+- **The phone number**, as page text. A résumé you hand to a named recruiter
+  and a page any crawler can read are different audiences. Note that it is
+  still *in* `assets/resume.pdf`, which anyone can download — so the number is
+  public either way once the site is deployed. If that is not what you want,
+  export a version of the résumé without it and overwrite that file.
+- **“Languages spoken: English, Mandarin”**, which used to be a row on the
+  skills page. It is not on the résumé, so it was not carried over as fact.
+
+One date **disagrees** between the two and the site was not changed: the
+résumé reads “Expected May 2028”, while `index.html` and `cv.html` read
+“May 2025 — Dec 2028”, which is what you asked for earlier. Pick one and make
+both files match.
+
+`assets/resume.pdf` is a copy of `Alex Zhong Resume 27Sp.pdf`, added the same
+day. To refresh it, overwrite that file — both links point at the path, not at
+a version. The home page’s link carries `download="Alex-Zhong-Resume.pdf"`, so
+it saves under a sensible name rather than opening in a tab; the CV page’s link
+deliberately has no `download`, because the sentence around it offers the PDF
+to people who want to **print** it, and a browser’s PDF viewer is where they
+would do that.

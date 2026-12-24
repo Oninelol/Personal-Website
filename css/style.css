@@ -15,6 +15,7 @@
   --ink:        #16181C;
   --ink-60:     #16181Cad;
   --ink-40:     #16181C66;
+  --ink-80:     #16181Cd6;
   --ink-12:     #16181C1f;
 
   --clay:       #8B4A24;   /* terracotta; dark enough to sit on a fold */
@@ -26,14 +27,15 @@
   --clay-soft:  #9A573014;
   --clay-rule:  #9A573040;
 
-  --circuit-floor: .12;
-
   /* two families on the page: Fraunces sets everything that is read as
      language, Courier Prime the labels, dates and tags */
   --display: "Fraunces", Georgia, serif;
   --mono:    "Courier Prime", "Courier New", monospace;
 
-  --wrap:   64rem;
+  /* The circuit traces used to live in the margins either side of this, so
+     the column was kept narrow enough to leave them room. With the traces
+     gone the page can use that width. */
+  --wrap:   72rem;
   --gutter: clamp(1.25rem, 5vw, 3rem);
   /* the gap between major sections: 64px to 80px */
   --stack:  clamp(4rem, 7vh, 5rem);
@@ -49,6 +51,7 @@
   --ink:        #E8EDF4;
   --ink-60:     #E8EDF4b8;
   --ink-40:     #E8EDF470;
+  --ink-80:     #E8EDF4d6;
   --ink-12:     #E8EDF422;
 
   --clay:       #E0996E;
@@ -61,8 +64,6 @@
   --glow-white: rgba(206, 228, 255, .20);
   --glow-pale:  rgba(214, 226, 240, .055);
   --glow-blue:  rgba( 86, 126, 186, .085);
-
-  --circuit-floor: .08;
 
   /* the dark backdrop's base colour. .js-sky blanks it so the starfield
      canvas underneath shows through; <html> paints the same colour anyway. */
@@ -152,15 +153,16 @@ body::before {
   width: 100%; height: 100%;
   display: none; pointer-events: none;
 
-  /* Quiet zone. The same centre-column fade the circuit layer uses: the stars
-     step back behind the reading column and stay open in the margins. A
-     gradient rather than a box, so there is no rectangle to notice. */
+  /* Quiet zone: the stars step back behind the reading column and stay open
+     in the margins. The inner stops sit just outside --wrap's half-width
+     (36rem), the outer ones a few rem further, so the step is a gradient and
+     there is no rectangle to notice. Widened with --wrap. */
   --sky-quiet: .4;
   --sky-fade: linear-gradient(to right,
-    #000 calc(50% - 37rem),
-    rgba(0,0,0,var(--sky-quiet)) calc(50% - 31rem),
-    rgba(0,0,0,var(--sky-quiet)) calc(50% + 31rem),
-    #000 calc(50% + 37rem));
+    #000 calc(50% - 42rem),
+    rgba(0,0,0,var(--sky-quiet)) calc(50% - 35rem),
+    rgba(0,0,0,var(--sky-quiet)) calc(50% + 35rem),
+    #000 calc(50% + 42rem));
   -webkit-mask-image: var(--sky-fade);
           mask-image: var(--sky-fade);
 }
@@ -168,7 +170,7 @@ body::before {
 
 /* Under the content width there are no margins left to protect, so the fade
    would dim the whole sky. Lift it to a gentle, even hush instead. */
-@media (max-width: 64rem) { .sky { --sky-quiet: .62; } }
+@media (max-width: 72rem) { .sky { --sky-quiet: .62; } }
 
 /* Belt and braces: the script already declines to start here. */
 @media (prefers-reduced-motion: reduce) { .sky { display: none; } }
@@ -225,33 +227,6 @@ code {
 }
 :root[data-theme="dark"] .grain { opacity: .06; mix-blend-mode: screen; }
 
-/* ── Circuit traces ──────────────────────────────────────────────────────
-   The edge tiles repeat vertically. A single chip sits behind the content,
-   where the mask also fades any incoming traces. */
-body::after {
-  content: "";
-  position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background-image: url("../assets/circuit-left.svg"), url("../assets/circuit-right.svg"),
-                    url("../assets/circuit-chip.svg");
-  background-repeat: repeat-y, repeat-y, no-repeat;
-  background-position: left top, right top, 58% 54%;
-  background-size: auto, auto, min(28rem, 36vw) auto;
-  opacity: .62;
-  --circuit-fade: linear-gradient(to right,
-    #000 calc(50% - 36rem),
-    rgba(0,0,0,var(--circuit-floor)) calc(50% - 31rem),
-    rgba(0,0,0,var(--circuit-floor)) calc(50% + 31rem),
-    #000 calc(50% + 38rem));
-  -webkit-mask-image: var(--circuit-fade);
-          mask-image: var(--circuit-fade);
-}
-:root[data-theme="dark"] body::after {
-  filter: brightness(1.5);
-  opacity: .5;
-}
-
-@media print, (max-width: 64rem) { body::after { display: none; } }
-
 /* ── Shared ──────────────────────────────────────────────────────────────── */
 .intro, .block, .foot-inner {
   max-width: var(--wrap);
@@ -280,6 +255,10 @@ h2 {
    stays legible. At rest the rule is the text at a third strength; hovering
    takes both to the copper, so the link gets stronger rather than losing its
    underline the way the old wipe did. */
+/* for a short token that must not be split across lines, e.g. LC-3 — a
+   hyphen is a break opportunity, so it would otherwise wrap as "LC-" / "3" */
+.nb { white-space: nowrap; }
+
 .ul {
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -384,31 +363,59 @@ h2 {
 /* the circular frame — drop an <img> inside .avatar-slot and it fills it */
 /* 20px here, but the gap you see is 29px: Fraunces leaves 9px of its own
    above the cap at this size. The two read as one introduction. */
-.avatar { margin: 0 0 1.25rem; }
+/* The outer ring hangs off the figure rather than off .avatar-slot, because
+   the slot clips its children to the circle and would cut a pseudo-element
+   of its own away. width:max-content is what makes that work: a <figure> is
+   a block and would otherwise be as wide as the column, so inset would have
+   nothing useful to measure against. */
+.avatar { position: relative; width: max-content; margin: 0 0 1.25rem; }
+/* inset:-6px against a 1px border leaves a 5px transparent gap. Fainter than
+   the inner ring — it is the echo, not the edge of the photograph. */
+.avatar::after {
+  content: "";
+  position: absolute; inset: -6px;
+  border: 1px solid color-mix(in srgb, var(--clay) 25%, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+}
 .avatar-slot {
-  width: clamp(108px, 9vw, 136px);
+  /* ~22% larger than the 9vw/108-136px it was. The floor carries the phone
+     sizes, the vw the middle, the cap stops it running away on a very wide
+     screen: 132px at 375 and 1024, 158px at 1440, 170px past ~1550. */
+  width: clamp(132px, 11vw, 170px);
   aspect-ratio: 1;
   border-radius: 50%;
   overflow: hidden;
-  border: 1px solid var(--clay-rule);
+  /* One ring, hard against the image: copper at half strength, which reads in
+     both schemes without becoming a drawn outline. Not --clay-rule — that is
+     the heading rules' value (about 27%) and this needs to hold its own
+     against a photograph. box-sizing is border-box globally (see the reset),
+     so with aspect-ratio the 1px is taken out of the size, not added to it:
+     the circle stays exactly as wide as the clamp says and nothing shifts. */
+  border: 1px solid color-mix(in srgb, var(--clay) 50%, transparent);
   background:
     repeating-linear-gradient(45deg, var(--clay-soft) 0 1px, transparent 1px 11px),
     rgba(255, 255, 255, .03);
   display: grid; place-items: center;
   font: 400 .75rem/1 var(--mono); color: var(--clay);
-  transition: border-color .4s var(--ease);
 }
 :root:not([data-theme="dark"]) .avatar-slot { background:
     repeating-linear-gradient(45deg, var(--clay-soft) 0 1px, transparent 1px 11px),
     rgba(22, 24, 28, .035); }
-.avatar-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.avatar:hover .avatar-slot { border-color: var(--clay); }
+/* object-position sits a little above centre so a portrait keeps some room
+   over the hair rather than being cropped at the forehead. Nudge it when you
+   drop your own photo in; it does nothing while the placeholder is showing. */
+.avatar-slot img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 38%;
+  display: block;
+}
 
 .intro h1 {
   font-family: var(--display);
   font-variation-settings: "opsz" 96, "wght" 450, "SOFT" 70, "WONK" 1;
   /* 40px on a phone up to 64px, which is where it stops: --wrap caps the
-     page at 64rem, so past ~1024px the column stops widening while a vw-based
+     page at 72rem, so past ~1152px the column stops widening while a vw-based
      size would keep growing, and the name would break in two on wide screens
      but not on a laptop. 64px fits "Alex Zhong" on one line in the column at
      every width; text-wrap: balance below is the soft landing if a fallback
@@ -444,7 +451,7 @@ h2 {
 .contact {
   margin-top: 1.75rem;
   display: grid;
-  gap: .75rem;                       /* 12px between rows */
+  gap: .64rem;                       /* ~10px between rows */
   font-size: .9375rem;
 }
 .contact li {
@@ -472,14 +479,60 @@ h2 {
    the cap sits lower is the heading's own leading, and it is what makes the
    two look aligned against a circle rather than measuring aligned. */
 .intro-about { padding-top: 0; }
-/* .875em, not a size of its own: the About copy stays a fixed step under
-   whatever the body is doing at this width. Direct children only, so the
-   quieter lines inside the Education entry keep their own sizes. */
+/* About is four groups: who I am, what I'm interested in, what I'm doing
+   and where to see it, and what I'm looking for. Two spacing steps carry
+   that — --ab-tight inside a group, --ab-gap between two — and nothing
+   else separates them, so the grouping is the only structure the section
+   needs. */
+.intro-about {
+  --ab-gap: 1.75rem;
+  --ab-tight: .5rem;
+}
+
+/* .8125em of the body, with a 15px floor so the step down doesn't follow the
+   body all the way to phone sizes. Direct children only, so the quieter lines
+   inside the Education entry keep their own sizes. */
 .intro-about > p {
-  font-size: .875em; line-height: 1.68;
+  font-size: max(.9375rem, .8125em); line-height: 1.7;
   max-width: 60ch; text-wrap: pretty;
 }
-.intro-about > p + p { margin-top: 1.1rem; }
+
+/* the small copper label, same voice as the dates and the skill labels */
+.intro-about > .ab-label {
+  font: 400 .8125rem/1.8 var(--mono); color: var(--clay);
+  margin-top: var(--ab-gap);
+}
+
+/* Four interests in two columns. A grid, so the second column starts at one
+   x for both rows — which is the alignment doing the separating, and why
+   there is no middot, rule or border here. Source order is row-major, so
+   reading across then down matches reading down the single column below. */
+.interests {
+  /* tighter than --ab-tight: the label above has 1.8 line-height of its own,
+     so the measured gap is already larger than it looks */
+  margin-top: .15rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  column-gap: clamp(1.5rem, 4vw, 2.5rem); row-gap: .35rem;
+  font-size: max(.9375rem, .8125em);
+}
+/* one column once two no longer fit side by side. 340px, not a round 480:
+   measured, the pair still fits inside a 375px phone's column. */
+@media (max-width: 340px) {
+  .interests { grid-template-columns: minmax(0, max-content); }
+}
+
+.intro-about > .ab-lead { margin-top: var(--ab-gap); }
+.intro-about > .ab-go   { margin-top: var(--ab-tight); }
+
+/* the last group steps back: ~92% of the About size, and one step down from
+   full ink. --ink-80 rather than --ink-60, which at 15px was doing the work
+   twice — smaller and dim enough to skim past. */
+.intro-about > .ab-opps {
+  margin-top: var(--ab-gap);
+  font-size: max(.875rem, .75em);
+  color: var(--ink-80);
+}
 /* the university sits under a 30px heading, so it steps back from the 21px
    it takes on the CV and the experience page */
 .intro-about .r-body h3 { font-size: 1.1875rem; }
@@ -491,7 +544,7 @@ h2 {
    experience page use — stacked rather than side by side, because half a
    page is too narrow for the 10.5rem date column, and with no bottom rule
    since it is a list of one and there is nothing below it to divide. */
-.edu-head { margin-top: clamp(2.75rem, 5vh, 3.5rem); }
+.edu-head { margin-top: clamp(2.25rem, 4vh, 2.875rem); }
 /* .intro-about is needed in front: .roles > li carries the same specificity
    and sits further down the file, so it would otherwise win. */
 .intro-about .edu-roles > li {
@@ -503,6 +556,9 @@ h2 {
 
 @media (max-width: 860px) {
   .intro { grid-template-columns: 1fr; gap: clamp(2rem, 5vh, 3rem); }
+  /* the column is the full page here, so the portrait can read off its width
+     instead of sitting on the desktop clamp's floor at every phone size */
+  .avatar-slot { width: clamp(120px, 36vw, 160px); }
 }
 @media (max-width: 640px) {
   .vitals div { grid-template-columns: 1fr; gap: .2rem; }

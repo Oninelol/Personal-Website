@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Vending Machine FSM — Alex Zhong</title>
+<meta name="description" content="Vending Machine FSM. A Moore state machine designed on paper and built on a breadboard from 74-series parts.">
+
+<meta property="og:title" content="Vending Machine FSM — Alex Zhong">
+<meta property="og:description" content="Vending Machine FSM. A Moore state machine designed on paper and built on a breadboard from 74-series parts.">
+<meta property="og:type" content="website">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230B1017'/%3E%3Ctext x='50' y='72' font-family='Georgia,serif' font-size='68' fill='%23E8EDF4' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css?v=54">
+<script>
+(function () {
+  document.documentElement.classList.add("js");
+  var t = null;
+  try { t = localStorage.getItem("theme"); } catch (e) {}
+  document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+})();
+</script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas class="sky" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ─────────────────────────────────────────────────────────────────────────
+     This header is repeated on every page. If you change a link here, change
+     it in all of them: index.html, projects.html, experience.html,
+     skills.html, cv.html, and each project-N.html.
+     ───────────────────────────────────────────────────────────────────── -->
+<header class="topbar">
+  <a class="me" href="index.html">Alex Zhong</a>
+  <nav aria-label="Sections">
+    <a href="index.html">Home</a>
+    <a href="projects.html" aria-current="page">Projects</a>
+    <a href="experience.html">Experience</a>
+    <a href="skills.html">Skills</a>
+    <a href="cv.html">CV</a>
+  </nav>
+  <button class="theme" type="button" data-theme-toggle aria-label="Switch colour scheme">
+    <span class="dot" aria-hidden="true"></span>
+    <span class="lbl" data-when-light>Dark</span>
+    <span class="lbl" data-when-dark>Light</span>
+  </button>
+</header>
+
+<main id="main">
+  <article class="page">
+    <p class="back"><a href="projects.html"><span aria-hidden="true">←</span> All projects</a></p>
+
+    <h1 class="page-title">Vending Machine FSM</h1>
+
+    <p class="detail-lede">A coin-operated vending machine controller, designed as a Moore state machine on paper and then built out of 74-series chips on a breadboard.</p>
+
+    <dl class="detail-facts">
+      <div><dt>Year</dt><dd>2025</dd></div>
+      <div><dt>Role</dt><dd>Solo</dd></div>
+      <div><dt>Built with</dt><dd>Digital logic, Xilinx Vivado, breadboarding</dd></div>
+      <div><dt>Code</dt><dd>Repository link — add when it’s public</dd></div>
+    </dl>
+
+    <figure class="shot">
+      <div class="shot-slot"><span>screenshot</span></div>
+      <figcaption>Placeholder — a photo of the wired breadboard is the right picture here.</figcaption>
+    </figure>
+
+    <div class="detail-prose">
+      <h2>What it does</h2>
+      <p>The machine accepts dimes and quarters, decides whether to keep taking
+      coins, and dispenses the product once enough has been paid. The controller
+      is a Moore finite state machine with a 3-bit state register, so the outputs
+      depend only on the state the machine is in.</p>
+
+      <h2>How it works</h2>
+      <p>Next-state and output logic came out of Karnaugh maps, reduced to
+      NAND/NOR gates, and were simulated in Xilinx Vivado before anything was
+      wired. The physical build uses 74-series D flip-flops for the state
+      register, and every state transition was checked on the hardware rather
+      than only in simulation.</p>
+
+      <h2>What I’d change</h2>
+      <p>Placeholder — what you’d do differently, or what is still unfinished.
+      This is the section people trust most, so it is worth writing yourself.</p>
+    </div>
+  </article>
+</main>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <p class="fine">Last updated <span data-updated>December 2026</span> · © <span data-year>2026</span> Alex Zhong</p>
+  </div>
+</footer>
+
+<script src="js/main.js?v=35" defer></script>
+</body>
+</html>

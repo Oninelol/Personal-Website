@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<title>Project Name — Alex Zhong</title>
-<meta name="description" content="Project Name — a project by Alex Zhong.">
+<title>HUMAN CREED — Alex Zhong</title>
+<meta name="description" content="HUMAN CREED. A 3D game on a Spartan-7 FPGA, rendered by a graphics pipeline written from scratch in SystemVerilog.">
 
-<meta property="og:title" content="Project Name — Alex Zhong">
-<meta property="og:description" content="Project Name — a project by Alex Zhong.">
+<meta property="og:title" content="HUMAN CREED — Alex Zhong">
+<meta property="og:description" content="HUMAN CREED. A 3D game on a Spartan-7 FPGA, rendered by a graphics pipeline written from scratch in SystemVerilog.">
 <meta property="og:type" content="website">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230B1017'/%3E%3Ctext x='50' y='72' font-family='Georgia,serif' font-size='68' fill='%23E8EDF4' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="css/style.css?v=43">
+<link rel="stylesheet" href="css/style.css?v=54">
 <script>
 (function () {
   document.documentElement.classList.add("js");
@@ -58,34 +58,45 @@
   <article class="page">
     <p class="back"><a href="projects.html"><span aria-hidden="true">←</span> All projects</a></p>
 
-    <h1 class="page-title">Project Name</h1>
+    <h1 class="page-title">HUMAN CREED</h1>
 
-    <p class="detail-lede">One or two sentences saying what this is and why you
-    made it. Written for someone who has never seen it before.</p>
+    <p class="detail-lede">A third-person action game running on a Spartan-7 FPGA, drawn by a GPU-like graphics pipeline written from scratch in SystemVerilog rather than handed to an off-the-shelf graphics chip.</p>
 
     <dl class="detail-facts">
       <div><dt>Year</dt><dd>2026</dd></div>
-      <div><dt>Role</dt><dd>Solo, or your part if it was a team</dd></div>
-      <div><dt>Built with</dt><dd>Python, Flask</dd></div>
-      <div><dt>Code</dt><dd>Repository or write-up link</dd></div>
+      <div><dt>Role</dt><dd>Team project — graphics pipeline and gameplay</dd></div>
+      <div><dt>Built with</dt><dd>SystemVerilog, C, Xilinx Vivado, Vitis</dd></div>
+      <div><dt>Code</dt><dd>Repository link — add when it’s public</dd></div>
     </dl>
 
     <figure class="shot">
       <div class="shot-slot"><span>screenshot</span></div>
-      <figcaption>What the picture shows. A screenshot of it running beats a logo.</figcaption>
+      <figcaption>Placeholder — a photo of the board driving the monitor would do more here than a logo.</figcaption>
     </figure>
 
     <div class="detail-prose">
       <h2>What it does</h2>
-      <p>The problem it solves, and who it is for. A short paragraph.</p>
+      <p>HUMAN CREED is a third-person game, inspired by Assassin’s Creed, that
+      runs on an UrbanaBoard (Spartan-7) and outputs to a monitor over HDMI at
+      640×480. Everything on screen — the geometry transform, the rasterisation,
+      the framebuffer — is hardware we designed. The gameplay itself, written in
+      C, covers character movement, combat and weapon animations.</p>
 
       <h2>How it works</h2>
-      <p>The interesting part of the build — the decision you had to think
-      about, not a list of every file. One or two paragraphs.</p>
+      <p>The pipeline splits into a geometry front end and a rasteriser. The front
+      end handles the per-vertex work; the rasteriser turns triangles into pixels
+      and writes them out. Both sit on an AXI-based system alongside a MicroBlaze
+      soft processor and DDR3 memory, so the C game code can hand work to the
+      hardware instead of drawing anything itself.</p>
 
-      <h2>What I'd change</h2>
-      <p>What you would do differently, or what is still unfinished. This is
-      the section people trust most, so keep it honest.</p>
+      <p>Rendering and display have to happen at once without tearing, which is
+      what the memory layout is for: double-buffered framebuffers in DDR3, and
+      BRAM strip buffers to keep the pixel stream fed while the next frame is
+      still being drawn.</p>
+
+      <h2>What I’d change</h2>
+      <p>Placeholder — what you’d do differently, or what is still unfinished.
+      This is the section people trust most, so it is worth writing yourself.</p>
     </div>
   </article>
 </main>
