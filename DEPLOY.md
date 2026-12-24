@@ -5,86 +5,75 @@ GitHub Pages routes further down still work and are kept as alternatives.
 
 ---
 
-## Route C — Cloudflare Workers (live; free, auto-deploys from GitHub)
+## Route C — Cloudflare Pages (live; free, auto-deploys from GitHub)
 
-**The site is live at https://personal-website.oninelol.workers.dev**
+**The site is live at https://alexzz.pages.dev**
 
-It runs on **Workers Builds**, not Cloudflare Pages. Cloudflare now steers new
-Git-connected projects to Workers, and that is the path this project took. The
-practical differences from Pages:
-
-- The address is `*.workers.dev`, not `*.pages.dev`.
-- The build settings live in `wrangler.jsonc` in the repository, not only in
-  the dashboard.
-- The analytics beacon has to be in the HTML. Pages injects it for you;
-  Workers does not.
-
-Requests to static assets are **free and unlimited** on Workers, on the free
-plan included. The 100,000 requests/day free-plan limit applies to Worker
-*script* invocations, and this site has none — it is assets only. There is no
-cost here at any traffic level this site will see.
+Pages names map straight to `<project>.pages.dev`, which is why a clean
+two-label address is possible here and was not on Workers. There, the format
+is fixed at `<worker-name>.<account-subdomain>.workers.dev`, so `oninelol`
+could never be removed from the middle.
 
 ### Build settings
 
 | Setting | Value |
 | --- | --- |
+| Framework preset | **None** |
 | Build command | **(empty)** |
-| Deploy command | **`npx wrangler deploy`** |
-| Non-production branch deploy command | **`npx wrangler versions upload`** |
+| Build output directory | **`public`** |
+| Root directory | **/** |
 | Production branch | **main** |
+
+There is no build system in this project — no `package.json`, no bundler. The
+empty build command is correct, not an omission. Giving Pages a command would
+fail the deploy, because there is nothing to run.
 
 ### `wrangler.jsonc`
 
 ```jsonc
 {
-  "name": "personal-website",
-  "compatibility_date": "2026-12-24",
-  "assets": {
-    "directory": "./public",
-    "not_found_handling": "404-page"
-  }
+  "name": "alexzz",
+  "pages_build_output_dir": "./public"
 }
 ```
 
-Three things about this file:
+`pages_build_output_dir` is the Pages form. An earlier version of this file
+used the Workers form (`assets.directory`, `compatibility_date`), which Pages
+does not understand. If you ever see a build fail complaining about the
+configuration file, this is the first thing to check.
 
-- **`name` is the Worker’s identity, not a label.** Changing it does not rename
-  anything — it creates a *second* Worker at a different address and leaves this
-  one running. To move to a different URL you would deploy under the new name
-  and delete the old Worker by hand.
-- **`directory` is what keeps the notes private.** It points at `public/`, so
-  `EDIT-ME.md`, `DEPLOY.md` and `scripts/` are never uploaded. Verified against
-  the live site: all three return 404.
-- **`not_found_handling` is why the file exists at all.** Without a committed
-  config Cloudflare generates one at build time, and the generated version
-  omits this, so a wrong address showed Cloudflare’s generic 404 instead of the
-  site’s own page.
+**`public/` is what keeps the notes private.** Only that folder is published,
+so `EDIT-ME.md`, `DEPLOY.md` and `scripts/` are never served. Verified live:
+all three return 404.
 
 ### How future pushes update the site
 
 1. Edit files on your Mac.
 2. Commit and push to `main`.
-3. Cloudflare builds and deploys. Live in roughly 30 seconds.
+3. Pages builds and deploys. Live in roughly 30 seconds.
 
-Pushes to other branches get a preview URL rather than touching the live site.
+Other branches get their own preview URL rather than touching the live site.
 
 ### Analytics
 
-Cloudflare Web Analytics is wired up. The beacon sits once in every page, just
-before `</body>`:
+Cloudflare Web Analytics is wired up, with the beacon written into each page
+by hand, once, just before `</body>`:
 
 ```html
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
         data-cf-beacon='{"token": "..."}'></script>
 ```
 
-**Never add a second copy.** Two beacons on a page report every visit twice and
-the counts silently double. If you add a new page, copy an existing page’s
-closing scripts rather than writing the tag from memory.
+**Do not also turn on Web Analytics from the Pages dashboard.** Pages can
+inject the beacon itself, and with the tag already in the HTML that would put
+two beacons on every page and silently double every count. The project's
+`web_analytics_tag` and `web_analytics_token` are deliberately left empty for
+this reason. If you would rather Pages managed it, delete the tag from all ten
+pages first.
 
-The token is not a secret — it ships in the HTML and every visitor can read it.
-It identifies which site a measurement belongs to. The dashboard is at
-**Web Analytics** in the Cloudflare sidebar, visible only to you.
+The token is not a secret: it ships in the HTML and only says which site a
+measurement belongs to. The dashboard is under **Web Analytics**, visible to
+you alone.
 
 Read the numbers as a floor. Ad blockers stop the beacon, and for an
 engineering portfolio the share of readers running one is well above average.
@@ -93,9 +82,16 @@ engineering portfolio the share of readers running one is well above average.
 
 - **`.html` is redirected out of the address bar.** `/projects.html` sends a
   redirect to `/projects`. Links keep their `.html` on purpose: strip it and
-  pages stop opening when you double-click a file on your own Mac.
-- **`404.html` is served for unknown addresses**, because of
-  `not_found_handling` above.
+  the pages stop opening when you double-click a file on your own Mac.
+- **`404.html` is served for unknown addresses.** Pages does this natively, so
+  unlike the Workers setup it needs no configuration.
+
+### The old Workers deployment
+
+The site was first deployed as a Worker at
+`personal-website.oninelol.workers.dev`. It still exists and still serves the
+site. It is now redundant and can be deleted from **Workers & Pages** in the
+dashboard. Its push-to-deploy never worked, so it will not update itself.
 
 ---
 
