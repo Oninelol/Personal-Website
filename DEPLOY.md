@@ -74,10 +74,28 @@ this repository. Keep it that way.
 
 ### Everything in the folder gets published
 
-The output directory is the repository root, so `EDIT-ME.md` and this file are
-readable at `alexzz.pages.dev/EDIT-ME.md` and `/DEPLOY.md`. They are already
-public in the GitHub repository, so this exposes nothing new — but if you would
-rather they were not served, say so and they can be excluded.
+The output directory is the repository root, so `EDIT-ME.md` and this file
+would be readable at `alexzz.pages.dev/EDIT-ME.md` and `/DEPLOY.md`.
+
+**This is a real change in exposure, not a formality.** The GitHub repository
+is *private* — a signed-out request to it returns 404 — so these notes are not
+public today. Deploying the repository root would make them public for the
+first time. `EDIT-ME.md` in particular lists every placeholder still on the
+site and what was left unwritten; a recruiter who found it would read it as a
+list of what is unfinished.
+
+`_redirects` cannot fix this: Cloudflare supports only 301/302/303/307/308
+there, and marks rewrites with other status codes as unsupported, so a `404`
+rule is silently ignored. Two things do work:
+
+- **A 301.** A `_redirects` file containing `/EDIT-ME.md /  301` sends anyone
+  who asks for it to the home page. One small file, nothing else moves.
+- **Move the site into a subfolder.** Put the HTML, `css/`, `js/` and
+  `assets/` into `public/`, and set the build output directory to `public`
+  instead of `/`. The notes then sit outside what is served at all, which is
+  the structurally correct answer rather than a patch over it.
+
+Neither is done yet — this is a decision, not an oversight.
 
 These files are published and unused by any page: `assets/circuit-left.svg`,
 `assets/circuit-right.svg`, `assets/circuit-chip.svg`,
