@@ -5,103 +5,97 @@ GitHub Pages routes further down still work and are kept as alternatives.
 
 ---
 
-## Route C — Cloudflare Pages (chosen; free, auto-deploys from GitHub)
+## Route C — Cloudflare Workers (live; free, auto-deploys from GitHub)
 
-The repository is already on GitHub at
-**https://github.com/Oninelol/Personal-Website**, production branch **main**.
-Cloudflare Pages watches that branch and rebuilds whenever you push.
+**The site is live at https://personal-website.oninelol.workers.dev**
+
+It runs on **Workers Builds**, not Cloudflare Pages. Cloudflare now steers new
+Git-connected projects to Workers, and that is the path this project took. The
+practical differences from Pages:
+
+- The address is `*.workers.dev`, not `*.pages.dev`.
+- The build settings live in `wrangler.jsonc` in the repository, not only in
+  the dashboard.
+- The analytics beacon has to be in the HTML. Pages injects it for you;
+  Workers does not.
+
+Requests to static assets are **free and unlimited** on Workers, on the free
+plan included. The 100,000 requests/day free-plan limit applies to Worker
+*script* invocations, and this site has none — it is assets only. There is no
+cost here at any traffic level this site will see.
 
 ### Build settings
 
-This site has **no build system** — no `package.json`, no bundler, no
-generator. It is hand-written HTML, CSS and one JavaScript file. So the
-build settings are deliberately empty, and that is correct, not an oversight:
-
 | Setting | Value |
 | --- | --- |
-| Framework preset | **None** |
-| Build command | **(leave completely empty)** |
-| Build output directory | **public** |
-| Root directory | **/** (leave default) |
+| Build command | **(empty)** |
+| Deploy command | **`npx wrangler deploy`** |
+| Non-production branch deploy command | **`npx wrangler versions upload`** |
 | Production branch | **main** |
-| Environment variables | none |
 
-If Cloudflare asks for a Node version or install command, leave both unset.
-Giving it a build command would make the deploy fail, since there is nothing
-to run.
+### `wrangler.jsonc`
 
-### Project name
+```jsonc
+{
+  "name": "personal-website",
+  "compatibility_date": "2026-12-24",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}
+```
 
-The project name decides the free address. **`alexzz`** gives
-`https://alexzz.pages.dev`. Project names are globally unique across all
-Cloudflare accounts, so the name is only confirmed free at the moment you
-create it.
+Three things about this file:
+
+- **`name` is the Worker’s identity, not a label.** Changing it does not rename
+  anything — it creates a *second* Worker at a different address and leaves this
+  one running. To move to a different URL you would deploy under the new name
+  and delete the old Worker by hand.
+- **`directory` is what keeps the notes private.** It points at `public/`, so
+  `EDIT-ME.md`, `DEPLOY.md` and `scripts/` are never uploaded. Verified against
+  the live site: all three return 404.
+- **`not_found_handling` is why the file exists at all.** Without a committed
+  config Cloudflare generates one at build time, and the generated version
+  omits this, so a wrong address showed Cloudflare’s generic 404 instead of the
+  site’s own page.
 
 ### How future pushes update the site
 
 1. Edit files on your Mac.
-2. Commit and push to `main` (GitHub Desktop: *Commit to main*, then *Push origin*).
-3. Cloudflare sees the push and deploys. Live in roughly 30 seconds, since
-   there is no build step to run.
+2. Commit and push to `main`.
+3. Cloudflare builds and deploys. Live in roughly 30 seconds.
 
-Pushes to any **other** branch, and pull requests, get their own preview URL
-instead of touching the live site. That is a free way to look at a change
-before it goes public.
+Pushes to other branches get a preview URL rather than touching the live site.
 
-### Analytics — do not paste the script in by hand
+### Analytics
 
-Turn it on in the dashboard: **Workers & Pages → the project → Metrics →
-enable Web Analytics**. Cloudflare injects the measuring snippet itself on the
-next deployment, so **after enabling it you must redeploy** — *Deployments →
-Retry deployment*, or push any commit — before numbers start arriving.
+Cloudflare Web Analytics is wired up. The beacon sits once in every page, just
+before `</body>`:
 
-Pasting the beacon `<script>` into the HTML as well is the one real mistake
-available here: the page would then report every visit twice, and the counts
-would quietly be double. There is deliberately **no** analytics tag anywhere in
-this repository. Keep it that way.
+```html
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "..."}'></script>
+```
+
+**Never add a second copy.** Two beacons on a page report every visit twice and
+the counts silently double. If you add a new page, copy an existing page’s
+closing scripts rather than writing the tag from memory.
+
+The token is not a secret — it ships in the HTML and every visitor can read it.
+It identifies which site a measurement belongs to. The dashboard is at
+**Web Analytics** in the Cloudflare sidebar, visible only to you.
+
+Read the numbers as a floor. Ad blockers stop the beacon, and for an
+engineering portfolio the share of readers running one is well above average.
 
 ### Two behaviours worth knowing
 
-- **Cloudflare rewrites `.html` out of the address bar.** A request for
-  `/projects.html` is redirected to `/projects`. Every internal link in this
-  site is written as `projects.html`, so each click costs one extra redirect.
-  Nothing breaks, and old links keep working. The links are left with their
-  `.html` on purpose: strip it and the pages stop opening correctly when you
-  double-click a file on your own Mac, which is worse than a redirect nobody
-  can perceive.
-- **`404.html` is picked up automatically.** A wrong address shows the site’s
-  own styled page rather than a generic Cloudflare one.
-
-### What is served, and what is not
-
-The build output directory is **`public`**, not the repository root. Only what
-is inside `public/` reaches the internet:
-
-```
-personal_website/
-├─ public/          ← served at alexzz.pages.dev
-│  ├─ *.html
-│  ├─ css/  js/  assets/
-└─ DEPLOY.md       ← never served
-   EDIT-ME.md      ← never served
-   scripts/        ← never served
-```
-
-This is why the output directory matters more than it looks: anything you drop
-in the repository root later — notes, drafts, a scratch file — is automatically
-not published. You do not have to remember to exclude it. Previously the root
-*was* the output directory, which would have put `EDIT-ME.md` and its list of
-unfinished placeholders on the public web.
-
-One leftover: `public/assets/README.txt` is a one-line author note that still
-sits inside the served tree, because it describes that folder. It says only
-where to put the portrait and the PDF. Delete it if you would rather it were
-not there.
-
-These files are published and unused by any page: `assets/circuit-left.svg`,
-`assets/circuit-right.svg`, `assets/circuit-chip.svg`,
-`scripts/generate_circuits.py`, `assets/README.txt`. About 21 KB in total.
-Harmless, and kept in case the circuit design is ever revived.
+- **`.html` is redirected out of the address bar.** `/projects.html` sends a
+  redirect to `/projects`. Links keep their `.html` on purpose: strip it and
+  pages stop opening when you double-click a file on your own Mac.
+- **`404.html` is served for unknown addresses**, because of
+  `not_found_handling` above.
 
 ---
 
